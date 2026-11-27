@@ -217,6 +217,23 @@ void Test_default_operations_file_resolves()
     }
 }
 
+void Test_code_replace_selector_parses_task15_shape()
+{
+    TempDir dir;
+    Require(dir.Valid(), "temp dir must be created");
+    WriteFile(dir.Path() / "manifest.json",
+        R"({"formatVersion":1,"id":"code.mod","name":"Code","version":"1.0.0","targetFile":"data.win","operationsFile":"ops.json"})");
+    WriteFile(dir.Path() / "ops.json",
+        R"([{"id":"code.demo","operationVersion":1,"modId":"code.mod","operation":"code.replace","target":{"type":"code","name":"gml_Script_demo"},"selector":{"bytecodeSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","instructionCount":3},"precondition":{"sha256":"55fb2ee8a3391f18b089ce819151ea4adc49bac88c6abfc3115ac26b2a9e0888"},"value":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","reads":["code:gml_Script_demo"],"writes":["code:gml_Script_demo"]}])");
+
+    SoulMod::LoadedModPackage package;
+    Require(SoulMod::ModLoader::Instance().LoadSinglePackageFromDir(dir.Path().string(), package),
+        "Task 15 code replacement shape must parse");
+    Require(package.operations.size() == 1 && package.operations[0].codeInstructionCount == 3 &&
+        package.operations[0].codeBytecodeSha256 == package.operations[0].value,
+        "code replacement selector fields must be retained for runtime capability gating");
+}
+
 int main()
 {
     Test_valid_package_parses_fully();
@@ -227,6 +244,7 @@ int main()
     Test_missing_manifest_is_rejected();
     Test_manifest_without_id_is_rejected();
     Test_default_operations_file_resolves();
+    Test_code_replace_selector_parses_task15_shape();
 
     if (g_failureCount != 0)
     {

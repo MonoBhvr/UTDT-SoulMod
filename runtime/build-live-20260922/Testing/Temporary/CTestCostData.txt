@@ -1,0 +1,21 @@
+SoulModRuntime.DependencyGraph 7 0.0268508
+SoulModRuntime.LoadGraphValidation 7 0.033003
+SoulModRuntime.OperationsResolver 7 0.073825
+SoulModRuntime.StringManager 7 0.025831
+SoulModRuntime.PackageParser 7 0.0376579
+SoulModRuntime.JsonAndPackageValidation 7 0.0259635
+SoulModRuntime.YYToolkitAdapter 7 0.0205161
+SoulModRuntime.GlobalJsonEpoch 7 0.0224434
+SoulModRuntime.Parity 7 0.0293755
+SoulModRuntime.LoggerTests 7 0.023876
+SoulModRuntime.RestartCoordinator 7 0.0170836
+SoulModRuntime.LocalizationHook 7 0.0289281
+SoulModRuntime.DrawTextHook 7 0.0183477
+SoulModRuntime.DeltaruneTagParser 7 0.0175348
+SoulModRuntime.HookExecutor 7 0.0200409
+SoulModRuntime.CodeReplaceExecutor 7 0.0198497
+SoulModRuntime.SpriteExecutor 7 0.0184705
+SoulModRuntime.OperationCapabilityRegistry 7 0.0266001
+SoulModRuntime.MultiModProfile 7 0.0296777
+SoulModRuntime.FontManager 7 0.0248247
+---

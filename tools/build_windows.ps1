@@ -130,6 +130,7 @@ function Test-Prerequisites {
     if ($sdkList -notmatch '(?m)^10\.') { Fail 'PREREQUISITE_MISSING' '.NET 10 SDK is required to publish SoulMod.UmtWorker.' }
 
     $script:CMake = Resolve-Tool 'cmake.exe' 'CMake'
+    $script:CTest = Resolve-Tool 'ctest.exe' 'CTest'
     $cmakeVersion = Invoke-Tool $script:CMake @('--version') 'CMake version discovery'
     $versionMatch = [Regex]::Match($cmakeVersion, 'cmake version (\d+\.\d+(?:\.\d+)?)')
     if (-not $versionMatch.Success -or [Version]$versionMatch.Groups[1].Value -lt [Version]'3.22.0') {
@@ -158,8 +159,8 @@ function Test-Prerequisites {
     $script:AurieIncludeRoot = Join-Path $script:AurieRoot 'Aurie/TestModule/source'
     $script:YYToolkitIncludeRoot = Join-Path $script:AurieRoot 'YYToolkit/ExamplePlugin/include'
     foreach ($prerequisite in @(
-        @{ Path = 'Aurie/Aurie/Aurie.sln'; Name = 'Aurie solution' },
-        @{ Path = 'Aurie/Aurie/Aurie/AurieCore.vcxproj'; Name = 'AurieCore project' },
+        @{ Path = 'Aurie/Aurie.sln'; Name = 'Aurie solution' },
+        @{ Path = 'Aurie/Aurie/AurieCore.vcxproj'; Name = 'AurieCore project' },
         @{ Path = 'Aurie/TestModule/source/Aurie/shared.hpp'; Name = 'Aurie module headers' },
         @{ Path = 'YYToolkit/YYToolkit.sln'; Name = 'YYToolkit solution' },
         @{ Path = 'YYToolkit/ExamplePlugin/include/YYToolkit/YYTK_Shared.hpp'; Name = 'YYToolkit headers' },
@@ -176,10 +177,11 @@ function Remove-Artifact([string] $Path) {
     }
 }
 
-function Require-FreshArtifact([string] $Path, [string] $Name) {
+function Require-FreshArtifact([string] $Path, [string] $Name, [switch] $UseCreationTime) {
     Require-File $Path $Name
     $artifact = Get-Item -LiteralPath $Path
-    if ($artifact.LastWriteTimeUtc -lt $script:RunStartedUtc) {
+    $artifactTime = if ($UseCreationTime) { $artifact.CreationTimeUtc } else { $artifact.LastWriteTimeUtc }
+    if ($artifactTime -lt $script:RunStartedUtc) {
         Fail 'STALE_ARTIFACT' "$Name was not produced during this run: $Path"
     }
 }
@@ -194,14 +196,25 @@ function Publish-Worker {
         '--self-contained', 'true', '--output', $outputDirectory,
         "-p:UmtWorkerDependencyDirectory=$script:UmtDependencyDirectory", '--nologo'
     ) 'publish .NET 10 UMT worker' | Out-Null
-    Require-FreshArtifact (Join-Path $outputDirectory 'SoulMod.UmtWorker.exe') 'published SoulMod.UmtWorker.exe'
-    Require-FreshArtifact (Join-Path $outputDirectory 'SoulMod.UmtWorker.dll') 'published SoulMod.UmtWorker.dll'
-    $script:WorkerExecutable = Join-Path $outputDirectory 'SoulMod.UmtWorker.exe'
+    $workerExecutable = Join-Path $outputDirectory 'SoulMod.UmtWorker.exe'
+    $workerAssembly = Join-Path $outputDirectory 'SoulMod.UmtWorker.dll'
+    Require-FreshArtifact $workerExecutable 'published SoulMod.UmtWorker.exe' -UseCreationTime
+    Require-FreshArtifact $workerAssembly 'published SoulMod.UmtWorker.dll' -UseCreationTime
+    $workerIdentity = [ordered]@{
+        executableSha256 = (Get-FileHash -LiteralPath $workerExecutable -Algorithm SHA256).Hash
+        assemblySha256 = (Get-FileHash -LiteralPath $workerAssembly -Algorithm SHA256).Hash
+    } | ConvertTo-Json -Compress
+    Set-Content -LiteralPath (Join-Path $outputDirectory 'SoulMod.UmtWorker.identity.json') -Value $workerIdentity -NoNewline
+    Require-FreshArtifact (Join-Path $outputDirectory 'SoulMod.UmtWorker.identity.json') 'published SoulMod.UmtWorker identity'
+    $script:WorkerExecutable = $workerExecutable
 }
 
 function Build-Converter {
     $solution = Join-Path $script:RepoRoot 'converter/SoulMod.Converter.sln'
-    Invoke-Tool $script:Dotnet @('build', $solution, '--configuration', $Configuration, '--nologo') '.NET 8 converter solution' | Out-Null
+    Invoke-Tool $script:Dotnet @(
+        'build', $solution, '--configuration', $Configuration,
+        "-p:UmtWorkerDependencyDirectory=$script:UmtDependencyDirectory", '--nologo'
+    ) '.NET 8 converter solution' | Out-Null
     $hadWorkerEnvironment = Test-Path Env:SOULMOD_UMT_WORKER_PATH
     $previousWorkerEnvironment = $env:SOULMOD_UMT_WORKER_PATH
     try {
@@ -232,7 +245,7 @@ function Build-Runtime {
     ) 'configure CMake x64 runtime' | Out-Null
     Invoke-Tool $script:CMake @('--build', $buildDirectory, '--config', $Configuration, '--parallel') 'build CMake x64 runtime' | Out-Null
     Require-FreshArtifact $runtimeArtifact 'CMake runtime DLL'
-    Invoke-Tool $script:CMake @('--test-dir', $buildDirectory, '--build-config', $Configuration, '--output-on-failure') 'run promoted CTest contracts' | Out-Null
+    Invoke-Tool $script:CTest @('--test-dir', $buildDirectory, '--build-config', $Configuration, '--output-on-failure') 'run promoted CTest contracts' | Out-Null
     $identityPath = Join-Path $buildDirectory "SoulMod.Runtime/SoulMod.Runtime.build-identity-$Configuration.txt"
     Require-FreshArtifact $identityPath 'CMake runtime build identity'
     $identity = Get-Content -LiteralPath $identityPath -Raw

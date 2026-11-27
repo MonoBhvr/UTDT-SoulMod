@@ -1,0 +1,38 @@
+{
+  "protocolVersion": 5,
+  "parserVersion": "undertalemodlib-0.8.4.1",
+  "baseSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "patchedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": [],
+  "baseCodes": [],
+  "patchedCodes": [],
+  "reports": [],
+  "textureChanges": [],
+  "sprites": [],
+  "audio": [
+    {
+      "type": "audio",
+      "name": "snd_a",
+      "changeKind": "replace",
+      "baseContentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "contentSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "format": ".wav",
+      "asset": {
+        "relativePath": "assets/audio/snd_a.bin",
+        "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    },
+    {
+      "type": "audio",
+      "name": "snd_b",
+      "changeKind": "replace",
+      "baseContentSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "contentSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "format": ".wav",
+      "asset": {
+        "relativePath": "assets/audio/snd_b.bin",
+        "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      }
+    }
+  ]
+}

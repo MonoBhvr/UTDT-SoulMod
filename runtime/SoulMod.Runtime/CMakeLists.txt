@@ -19,13 +19,23 @@ set(SOULMOD_RUNTIME_PROMOTED_SOURCES
     src/JsonValidator.cpp       # recursive-descent JSON structural validator
     src/GlobalJsonEpoch.cpp     # verified global JSON epoch with atomic rollback
     src/OperationsResolver.cpp  # operation executor / duplicate+conflict resolver
+    src/MultiModProfile.cpp     # deterministic multi-package profile boundary
+    src/OperationCapabilityRegistry.cpp # exact schema operation capability boundary
     src/DependencyGraph.cpp     # topological load-order resolver (loadBefore/loadAfter/dependencies)
     src/YYToolkitAdapter.cpp    # host adapter: process detection + VFS CreateFileW IAT redirect
-    src/GameHookEngine.cpp      # GameMaker asset_get_index binding + draw_set_font hook
+    src/GameHookEngine.cpp      # runtime host for font and localization hooks
+    src/DrawTextHook.cpp        # seven draw-text family hooks with specifier filtering
+    src/LocalizationHook.cpp    # scr_84_get_lang_string Phase 1 replacement hook
+    src/RestartCoordinator.cpp  # guarded process-lifetime game restart claim
     src/HookManager.cpp         # before/after/replace hook registry
+    src/RuntimeHookExecutor.cpp # named GML/builtin hook operation execution
+    src/CodeReplaceExecutor.cpp
     src/Logger.cpp              # structured leveled logger
     src/StringManager.cpp       # string replacement manager
     src/FontManager.cpp         # font redirect/register manager
+    src/SpriteManager.cpp       # semantic sprite replacement manager
+    src/SpriteRenderHook.cpp    # draw_sprite consumption redirect
+    src/DeltaruneTagParser.cpp  # lossless DELTARUNE control-tag tokenizer
 )
 
 # --- Excluded from the production target -------------------------------------
@@ -87,6 +97,42 @@ foreach(_required_header ${SOULMOD_RUNTIME_REQUIRED_FRAMEWORK_HEADERS})
     endif()
 endforeach()
 
+# --- YYToolkit RValue implementation (product DLL only) ----------------------
+# YYToolkit ships the YYTK::RValue method implementations as a plugin-side
+# translation unit that every YYToolkit module compiles directly (the same
+# unit the ExamplePlugin and the scratch oracle compile into their DLLs).
+# Without it the promoted DLL link fails on the RValue constructor,
+# destructor, assignment, and converter symbols. It must NOT enter the Core
+# OBJECT library: the native tests provide their own
+# YYToolkitRValueTestDouble.cpp definitions and would collide.
+set(SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE
+    "${SOULMOD_YYTOOLKIT_ROOT}/YYToolkit/YYTK_Shared_Types.cpp"
+)
+if(NOT EXISTS "${SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE}")
+    message(FATAL_ERROR
+        "SoulMod.Runtime: YYToolkit RValue implementation missing: "
+        "${SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE}\n"
+        "Provide the complete YYToolkit plugin-side source tree via "
+        "SOULMOD_YYTOOLKIT_ROOT; the product DLL refuses to configure without "
+        "the real RValue implementation."
+    )
+endif()
+
+add_library(SoulMod.Runtime.YYRValue OBJECT "${SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE}")
+target_include_directories(SoulMod.Runtime.YYRValue
+    PRIVATE
+        ${SOULMOD_YYTOOLKIT_ROOT}
+        ${SOULMOD_AURIE_ROOT}
+)
+target_compile_definitions(SoulMod.Runtime.YYRValue
+    PRIVATE
+        WIN32_LEAN_AND_MEAN
+        NOMINMAX
+)
+if(MSVC)
+    target_compile_options(SoulMod.Runtime.YYRValue PRIVATE /W4 /permissive-)
+endif()
+
 # --- Core object library: promoted modules shared by the DLL and the tests ----
 # dllmain.cpp owns DllMain and cannot link into a test executable. Every other
 # promoted module compiles once into this OBJECT library, consumed by both the
@@ -113,10 +159,11 @@ if(MSVC)
     target_compile_options(SoulMod.Runtime.Core PRIVATE /W4 /permissive-)
 endif()
 
-# --- Product SHARED library: core modules + lifecycle entry ------------------
+# --- Product SHARED library: core modules + lifecycle entry + RValue ---------
 add_library(SoulMod.Runtime SHARED
     ${SOULMOD_RUNTIME_LIFECYCLE_SOURCE}
     $<TARGET_OBJECTS:SoulMod.Runtime.Core>
+    $<TARGET_OBJECTS:SoulMod.Runtime.YYRValue>
 )
 target_link_libraries(SoulMod.Runtime PRIVATE psapi bcrypt)
 target_include_directories(SoulMod.Runtime
@@ -138,7 +185,7 @@ endif()
 
 file(GENERATE
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/SoulMod.Runtime.build-identity-$<CONFIG>.txt"
-    CONTENT "target=SoulMod.Runtime\nbinary=$<TARGET_FILE:SoulMod.Runtime>\ncore_objects=$<TARGET_OBJECTS:SoulMod.Runtime.Core>\nsources=${SOULMOD_RUNTIME_PROMOTED_SOURCES}\n"
+    CONTENT "target=SoulMod.Runtime\nbinary=$<TARGET_FILE:SoulMod.Runtime>\ncore_objects=$<TARGET_OBJECTS:SoulMod.Runtime.Core>\nrvalue_objects=$<TARGET_OBJECTS:SoulMod.Runtime.YYRValue>\nrvalue_source=${SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE}\nsources=${SOULMOD_RUNTIME_PROMOTED_SOURCES}\n"
 )
 
 # --- Deferred effective-source guards ----------------------------------------
@@ -162,7 +209,9 @@ function(soulmod_assert_final_source_graph)
     endforeach()
 
     get_target_property(_runtime_effective_sources SoulMod.Runtime SOURCES)
-    foreach(_required_source ${SOULMOD_RUNTIME_LIFECYCLE_SOURCE} "$<TARGET_OBJECTS:SoulMod.Runtime.Core>")
+    foreach(_required_source ${SOULMOD_RUNTIME_LIFECYCLE_SOURCE}
+            "$<TARGET_OBJECTS:SoulMod.Runtime.Core>"
+            "$<TARGET_OBJECTS:SoulMod.Runtime.YYRValue>")
         list(FIND _runtime_effective_sources "${_required_source}" _required_index)
         if(_required_index EQUAL -1)
             message(FATAL_ERROR "SoulMod.Runtime: required source missing from effective SOURCES: ${_required_source}")
@@ -170,7 +219,8 @@ function(soulmod_assert_final_source_graph)
     endforeach()
     foreach(_effective_source ${_runtime_effective_sources})
         if(NOT _effective_source STREQUAL "${SOULMOD_RUNTIME_LIFECYCLE_SOURCE}" AND
-           NOT _effective_source STREQUAL "$<TARGET_OBJECTS:SoulMod.Runtime.Core>")
+           NOT _effective_source STREQUAL "$<TARGET_OBJECTS:SoulMod.Runtime.Core>" AND
+           NOT _effective_source STREQUAL "$<TARGET_OBJECTS:SoulMod.Runtime.YYRValue>")
             message(FATAL_ERROR "SoulMod.Runtime: unexpected source in effective SOURCES: ${_effective_source}")
         endif()
     endforeach()
@@ -181,4 +231,12 @@ cmake_language(DEFER CALL soulmod_assert_final_source_graph)
 option(SOULMOD_RUNTIME_BUILD_TESTS "Build SoulMod.Runtime native contract tests" ON)
 if(SOULMOD_RUNTIME_BUILD_TESTS)
     add_subdirectory(tests)
+endif()
+
+option(SOULMOD_RUNTIME_BUILD_MOD_API_CONTRACT "Build the mod API sample contract" ON)
+if(SOULMOD_RUNTIME_BUILD_MOD_API_CONTRACT)
+    add_subdirectory(
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../examples/modder-sample"
+        "${CMAKE_CURRENT_BINARY_DIR}/modder-sample-contract"
+    )
 endif()

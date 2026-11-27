@@ -1,5 +1,7 @@
 # 04. 모드 패키징 규격 및 런타임 적용 가이드 (Mod Packaging & Application Guide)
 
+> **현재 상태 주석, 2026-09-14:** v1 package parsing, validation, deterministic resolution, and the capability registry are implemented. [모드 포맷 capability 표](../docs/mod-format.md#runtime-capability-registry)를 기준으로 executable, deferred, and manual-review outcomes를 구분하며, 일반적인 resource injection 표현이 모든 operation 지원을 뜻하지는 않습니다. native mod DLL 등록 경계는 [Modder C API](../docs/mod-api.md)에 설명되어 있습니다.
+
 ## 1. 모드 패키지 형식 개요 (.soulmod Package Format)
 
 UTDT-SoulMod 프레임워크는 모드 배포 및 관리를 위해 표준 ZIP 압축 규격 기반의 **`.soulmod` 패키지 포맷**을 사용합니다. `.soulmod` 파일은 모드의 정보와 대상 게임을 정의하는 `manifest.json`, 구체적인 런타임 수술 및 자원 교체 작업을 정의하는 `operations.json`, 그리고 폰트나 텍스트 데이터 등의 물리적 에셋으로 구성됩니다.

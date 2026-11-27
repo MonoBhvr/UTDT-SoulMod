@@ -72,7 +72,11 @@ jobs:
           retention-days: 14
 
   windows-native:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    if: >-
+      ${{ vars.SOULMOD_WINDOWS_NATIVE_AVAILABLE == 'true' &&
+          (github.event_name == 'workflow_dispatch' ||
+           (github.event_name == 'pull_request' &&
+            contains(github.event.pull_request.labels.*.name, 'windows-native'))) }}
     runs-on: [self-hosted, windows, x64, soulmod-native]
     timeout-minutes: 90
     permissions:

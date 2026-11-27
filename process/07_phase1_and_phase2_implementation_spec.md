@@ -1,5 +1,7 @@
 # 07. Phase 1 & Phase 2 세부 구현 청사진 (Phase 1 & 2 Blueprint & Spec)
 
+> **현재 상태 주석, 2026-09-14:** Phase 1 localization hook과 Phase 2 tag parser의 핵심 경로는 promoted runtime에 구현되어 있습니다. 이 청사진은 그대로 실행 지침이 아니며, 실제 게임 번역, screenshot, restart count, visual parity와 폰트 metric renderer 적용은 검증되지 않았습니다. operation 상태는 [모드 포맷 상태표](../docs/mod-format.md), native mod DLL 경계는 [Modder C API](../docs/mod-api.md)를 참조하십시오.
+
 ## 1. 개요 (Overview)
 
 본 문서는 **UTDT-SoulMod** 프로젝트의 Stage F-6 완료 이후, 개발자가 바로 다음 개발 단계인 **Phase 1 (런타임 번역 엔진 통합)** 및 **Phase 2 (UI 포맷팅 태그 및 폰트 연출 최적화)** 작업을 착오 없이 100% 실행할 수 있도록 구체적인 C++ 클래스 설계, 코드 청사진, GML 태그 명세 및 빌드 검증 절차를 제시하는 **개발 이행 규격서(Implementation Blueprint)**입니다.

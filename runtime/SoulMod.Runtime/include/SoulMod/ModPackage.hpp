@@ -18,6 +18,15 @@ struct OperationPrecondition {
     std::optional<std::string> sha256;
 };
 
+struct FontMetrics {
+    int advance = 14;
+    int width = 12;
+    int lineHeight = 18;
+    int offsetY = 0;
+
+    bool operator==(const FontMetrics&) const = default;
+};
+
 struct ModOperation {
     std::string id;
     std::string modId;
@@ -32,11 +41,15 @@ struct ModOperation {
     std::vector<std::string> mirrorGlobals;
     std::string conditionGlobal;
     std::string conditionEquals;
+    std::string codeBytecodeSha256;
+    int codeInstructionCount = -1;
     int fontSize = 10;
     bool fontBold = false;
     bool fontItalic = false;
     int fontFirst = 32;
     int fontLast = 55203;
+    FontMetrics fontMetrics;
+    int spriteFrame = 0;
     int32_t priority = 100;
     std::vector<std::string> reads;
     std::vector<std::string> writes;
@@ -56,6 +69,7 @@ struct ModManifest {
     std::string conflictPolicy = "stop";
     std::string operationsFile = "operations.json";
     std::string packagePath;
+    std::string packageArchiveSha256;
 };
 
 struct LoadedModPackage {

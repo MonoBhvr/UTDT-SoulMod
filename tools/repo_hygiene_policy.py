@@ -34,7 +34,7 @@ class Category(enum.Enum):
     ORACLE = (RETENTION_TRACK, "tracked scratch runtime oracle source and tests pending parity")
 
     # --- ignore ---
-    GENERATED_BUILD = (RETENTION_IGNORE, "generated build trees (runtime/build, **/bin, **/obj)")
+    GENERATED_BUILD = (RETENTION_IGNORE, "generated build trees (runtime/build, runtime/build-task*, **/bin, **/obj)")
     GENERATED_PUBLISH = (RETENTION_IGNORE, "published self-contained worker artifacts (artifacts/)")
     GAME_MATERIAL = (RETENTION_IGNORE, "user-owned/licensed game copy (never commit copyrighted data)")
     SCRATCH = (RETENTION_IGNORE, "scratch/POC area incl. vendored third-party framework clones")
@@ -134,7 +134,7 @@ def classify(rel_path: str) -> Category:
         return Category.GENERATED_BUILD
 
     # ----- Generated build / publish subtrees (directory-level) -----
-    if segs[0] == "runtime" and len(segs) > 1 and segs[1] == "build":
+    if segs[0] == "runtime" and len(segs) > 1 and (segs[1] == "build" or segs[1].startswith("build-task")):
         return Category.GENERATED_BUILD
     if segs[0] == "artifacts":
         return Category.GENERATED_PUBLISH

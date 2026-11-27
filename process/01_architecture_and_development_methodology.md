@@ -1,5 +1,7 @@
 # 01. 현재 개발 방식 및 핵심 C++ 런타임 아키텍처 (Architecture & Methodology)
 
+> **현재 상태 주석, 2026-09-14:** Production hook은 Aurie `MmCreateHook`, 파일 리디렉션은 `CreateFileW` IAT입니다. 설치 디렉터리는 execution-copy의 읽기 전용 원본이며 설치된 `data.win`은 수정하지 않습니다. 이 기록의 구형 주소 기반 memory surgery와 live visual parity는 현재 지원 계약이 아닙니다. 현재 operation 상태는 [모드 포맷 상태표](../docs/mod-format.md), native mod DLL 경계는 [Modder C API](../docs/mod-api.md)를 기준으로 합니다.
+
 ## 1. 프레임워크 전체 구조 및 비전 (Overall Architecture & Project Vision)
 
 UTDT-SoulMod 프로젝트의 최종 비전은 **"임의의 게임메이커(GameMaker 2.x x64) 모드 패키지를 자동으로 분석(Automated Analyzer)하고, 게임 원본 파일(`DELTARUNE.exe` 및 `data.win`)을 절대로 수정하지 않으며, 실시간 C++ 런타임 메모리 수술 및 오퍼레이션 주입(Real-time Runtime Injection)을 통해 완벽한 무결성(Non-invasive Modding)으로 게임을 구동하는 범용 모드 엔진을 수립하는 것"**입니다.

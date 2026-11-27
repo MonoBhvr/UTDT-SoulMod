@@ -4,6 +4,7 @@
 #include "SoulMod/FontManager.hpp"
 #include <filesystem>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 #include <Aurie/shared.hpp>
@@ -46,6 +47,9 @@ static HANDLE WINAPI HookedCreateFileW(
 void YYToolkitAdapter::RegisterFileRedirect(std::string requestedPath, std::filesystem::path assetPath) { std::lock_guard<std::mutex> lock(g_redirectMutex); m_fileRedirects.emplace(std::move(requestedPath), std::move(assetPath)); }
 void YYToolkitAdapter::ClearFileRedirects() { std::lock_guard<std::mutex> lock(g_redirectMutex); m_fileRedirects.clear(); }
 std::filesystem::path YYToolkitAdapter::FindFileRedirect(const std::wstring& requestedPath) const { std::lock_guard<std::mutex> lock(g_redirectMutex); for (const auto& [requested, asset] : m_fileRedirects) if (requestedPath.ends_with(std::filesystem::path(requested).wstring())) return asset; return {}; }
+size_t YYToolkitAdapter::GetFileRedirectCount() const { std::lock_guard<std::mutex> lock(g_redirectMutex); return m_fileRedirects.size(); }
+YYToolkitAdapter::FileRedirectState YYToolkitAdapter::CaptureFileRedirectState() const { std::lock_guard<std::mutex> lock(g_redirectMutex); return { m_fileRedirects }; }
+void YYToolkitAdapter::RestoreFileRedirectState(FileRedirectState state) { std::lock_guard<std::mutex> lock(g_redirectMutex); m_fileRedirects = std::move(state.redirects); }
 
 // ─── IAT patcher ──────────────────────────────────────────────────────────────
 

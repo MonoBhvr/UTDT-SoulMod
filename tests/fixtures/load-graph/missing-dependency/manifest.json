@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.missing-dependency",
+  "name": "Missing Dependency",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "dependencies": ["fixture.absent"],
+  "operationsFile": "operations.json"
+}

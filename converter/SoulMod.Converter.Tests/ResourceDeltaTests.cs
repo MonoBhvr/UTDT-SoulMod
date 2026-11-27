@@ -6,7 +6,7 @@ namespace SoulMod.Converter.Tests;
 public sealed class ResourceDeltaTests
 {
     [Fact]
-    public void CompareDataFiles_Chapter1Patch_EmitsNamedFontReplacementsAndAddition()
+    public void CompareDataFiles_Chapter1Patch_EmitsNamedFontRegistrations()
     {
         string repositoryRoot = FindRepositoryRoot();
         string basePath = Path.Combine(repositoryRoot, "scratch", "test_game", "chapter1_windows", "data.win");
@@ -24,21 +24,24 @@ public sealed class ResourceDeltaTests
                 ModVersion = "1.0.0"
             });
 
-        Assert.Equal(7, result.Operations.Count);
-        SoulMod.Package.Operation replacement = Assert.Single(result.Operations, operation =>
-            operation.OperationType == "resource.replace" && operation.Target.Type == "font" &&
-            operation.Target.Name == "fnt_ja_main");
-        SoulMod.Package.Operation addition = Assert.Single(result.Operations, operation =>
-            operation.OperationType == "resource.add" && operation.Target.Type == "font" &&
-            operation.Target.Name == "fnt_ja_legend");
+        List<SoulMod.Package.Operation> fontOperations = result.Operations
+            .Where(operation => operation.OperationType == "font.register").ToList();
+        Assert.Equal(7, fontOperations.Count);
+        SoulMod.Package.Operation replacement = Assert.Single(fontOperations, operation =>
+            operation.Target.Type == "font" && operation.Target.Name == "fnt_ja_main");
+        SoulMod.Package.Operation addition = Assert.Single(fontOperations, operation =>
+            operation.Target.Type == "font" && operation.Target.Name == "fnt_ja_legend");
         Assert.NotNull(replacement.Precondition);
+        Assert.NotNull(replacement.Precondition.Sha256);
         Assert.Null(addition.Precondition);
-        Assert.All(result.Operations, operation => Assert.StartsWith("fnt_ja_", operation.Target.Name, StringComparison.Ordinal));
+        Assert.All(fontOperations, operation => Assert.StartsWith("fnt_ja_", operation.Target.Name, StringComparison.Ordinal));
         Assert.DoesNotContain(result.Operations, operation => operation.Target.Name.StartsWith("index_", StringComparison.Ordinal));
         Assert.DoesNotContain(result.Operations, operation => operation.OperationType == "font.redirect");
-        Assert.Equal(result.Operations.Count * 2, result.Assets.Count);
-        AssertAssets(result, replacement);
-        AssertAssets(result, addition);
+        Assert.All(fontOperations, AssertFontSelector);
+        foreach (SoulMod.Package.Operation operation in result.Operations)
+        {
+            AssertAsset(operation, result);
+        }
 
         GameMakerDiffResult repeated = GameMakerDiffer.CompareDataFiles(basePath, patchedPath, new GameMakerDiffOptions
         {
@@ -47,23 +50,27 @@ public sealed class ResourceDeltaTests
             ModVersion = "1.0.0"
         });
         Assert.Equal(
-            result.Operations.Select(operation => (operation.Target.Name, operation.OperationType, operation.AssetSha256)),
-            repeated.Operations.Select(operation => (operation.Target.Name, operation.OperationType, operation.AssetSha256)));
+            result.Operations.Select(operation => (operation.Id, operation.OperationType, operation.Target.Type, operation.Target.Name, operation.AssetSha256)),
+            repeated.Operations.Select(operation => (operation.Id, operation.OperationType, operation.Target.Type, operation.Target.Name, operation.AssetSha256)));
     }
 
-    private static void AssertAssets(GameMakerDiffResult result, SoulMod.Package.Operation operation)
+    private static void AssertFontSelector(SoulMod.Package.Operation operation)
+    {
+        Assert.NotNull(operation.Selector);
+        Assert.IsType<int>(operation.Selector["size"]);
+        Assert.IsType<bool>(operation.Selector["bold"]);
+        Assert.IsType<bool>(operation.Selector["italic"]);
+        Assert.IsType<int>(operation.Selector["first"]);
+        Assert.IsType<int>(operation.Selector["last"]);
+    }
+
+    private static void AssertAsset(SoulMod.Package.Operation operation, GameMakerDiffResult result)
     {
         Assert.NotNull(operation.AssetPath);
         Assert.NotNull(operation.AssetSha256);
         GeneratedAsset metadata = Assert.Single(result.Assets, asset => asset.Path == operation.AssetPath);
         Assert.Equal(operation.AssetSha256, metadata.Sha256);
         Assert.NotEmpty(metadata.Content);
-        Assert.NotNull(operation.Selector);
-        string atlasPath = (string)operation.Selector!["atlasPath"];
-        string atlasSha256 = (string)operation.Selector["atlasSha256"];
-        GeneratedAsset atlas = Assert.Single(result.Assets, asset => asset.Path == atlasPath);
-        Assert.Equal(atlasSha256, atlas.Sha256);
-        Assert.NotEmpty(atlas.Content);
     }
 
     private static string FindRepositoryRoot()

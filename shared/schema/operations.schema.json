@@ -54,7 +54,20 @@
         "bold": { "type": "boolean" },
         "italic": { "type": "boolean" },
         "first": { "type": "integer", "minimum": 0 },
-        "last": { "type": "integer", "minimum": 0 }
+        "last": { "type": "integer", "minimum": 0 },
+        "advance": { "type": "integer", "minimum": 1, "maximum": 32767 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 32767 },
+        "lineHeight": { "type": "integer", "minimum": 1, "maximum": 32767 },
+        "offsetY": { "type": "integer", "minimum": -32768, "maximum": 32767 }
+      }
+    },
+    "codeSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytecodeSha256", "instructionCount"],
+      "properties": {
+        "bytecodeSha256": { "$ref": "#/$defs/sha256" },
+        "instructionCount": { "type": "integer", "minimum": 0 }
       }
     },
     "operation": {
@@ -78,7 +91,7 @@
       },
       "allOf": [
         {
-          "if": { "properties": { "operation": { "enum": ["global.json.load", "resource.redirect", "resource.replace", "resource.add", "font.register"] } } },
+          "if": { "properties": { "operation": { "enum": ["global.json.load", "resource.redirect", "resource.replace", "resource.add", "font.register", "sprite.replace", "sprite.frame.replace", "audio.replace"] } } },
           "then": { "required": ["assetPath", "assetSha256"] }
         },
         {
@@ -88,6 +101,10 @@
         {
           "if": { "properties": { "operation": { "const": "resource.replace" } } },
           "then": { "required": ["precondition"], "properties": { "precondition": { "required": ["sha256"] } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "code.replace" } } },
+          "then": { "required": ["selector", "precondition", "value"], "properties": { "target": { "properties": { "type": { "const": "code" } } }, "selector": { "$ref": "#/$defs/codeSelector" }, "precondition": { "required": ["sha256"] }, "value": { "$ref": "#/$defs/sha256" } } }
         },
         {
           "if": { "properties": { "operation": { "const": "global.json.load" } } },
@@ -100,6 +117,18 @@
         {
           "if": { "properties": { "operation": { "const": "font.redirect" } } },
           "then": { "required": ["value"], "properties": { "target": { "properties": { "type": { "const": "font" } } }, "selector": false } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "sprite.replace" } } },
+          "then": { "required": ["assetPath", "assetSha256"], "properties": { "target": { "properties": { "type": { "const": "sprite" } } } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "sprite.frame.replace" } } },
+          "then": { "required": ["assetPath", "assetSha256", "selector"], "properties": { "target": { "properties": { "type": { "const": "sprite" } } }, "selector": { "type": "object", "additionalProperties": false, "required": ["frame"], "properties": { "frame": { "type": "integer", "minimum": 0 } } } } }
+        },
+        {
+          "if": { "properties": { "operation": { "enum": ["hook.before", "hook.after", "hook.replace"] } } },
+          "then": { "required": ["value"], "properties": { "target": { "properties": { "type": { "const": "hook" } } }, "value": { "type": "string", "minLength": 1 } } }
         }
       ]
     }

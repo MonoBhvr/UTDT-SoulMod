@@ -37,6 +37,39 @@ bool IsSafeRelativePath(const std::string_view value) {
     });
 }
 
+std::string Sha256String(const std::string_view value, std::string& error) {
+    BCRYPT_ALG_HANDLE algorithm = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    DWORD objectLength = 0;
+    DWORD hashLength = 0;
+    DWORD resultLength = 0;
+    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) < 0 ||
+        BCryptGetProperty(algorithm, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&objectLength), sizeof(objectLength), &resultLength, 0) < 0 ||
+        BCryptGetProperty(algorithm, BCRYPT_HASH_LENGTH, reinterpret_cast<PUCHAR>(&hashLength), sizeof(hashLength), &resultLength, 0) < 0) {
+        error = "BCrypt SHA-256 initialization failed";
+        if (algorithm != nullptr) BCryptCloseAlgorithmProvider(algorithm, 0);
+        return {};
+    }
+    std::vector<unsigned char> object(objectLength);
+    if (BCryptCreateHash(algorithm, &hash, object.data(), objectLength, nullptr, 0, 0) < 0) {
+        BCryptCloseAlgorithmProvider(algorithm, 0);
+        error = "BCrypt SHA-256 creation failed";
+        return {};
+    }
+    const NTSTATUS update = BCryptHashData(hash, reinterpret_cast<PUCHAR>(const_cast<char*>(value.data())),
+        static_cast<ULONG>(value.size()), 0);
+    std::vector<unsigned char> digest(hashLength);
+    const bool finished = update >= 0 && BCryptFinishHash(hash, digest.data(), hashLength, 0) >= 0;
+    BCryptDestroyHash(hash);
+    BCryptCloseAlgorithmProvider(algorithm, 0);
+    if (!finished) {
+        error = "BCrypt SHA-256 update or finalization failed";
+        return {};
+    }
+    error.clear();
+    return HexDigest(digest);
+}
+
 bool VerifySha256File(const std::filesystem::path& path, const std::string_view expected, std::string& error) {
     if (!IsSha256(expected)) {
         error = "SHA-256 must be a 64-character hexadecimal value";

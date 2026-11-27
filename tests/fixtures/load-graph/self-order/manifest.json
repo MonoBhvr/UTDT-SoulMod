@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.self-order",
+  "name": "Self Order",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "loadAfter": ["fixture.self-order"],
+  "operationsFile": "operations.json"
+}

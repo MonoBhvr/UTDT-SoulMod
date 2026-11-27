@@ -11,12 +11,15 @@ enum class DependencyResolutionOutcome {
     MissingDependency,
     Cycle,
     DuplicatePackageId,
+    SelfEdge,
+    ContradictoryOrder,
 };
 
 struct DependencyIssue {
     DependencyResolutionOutcome outcome;
     std::string packageId;
     std::string relatedPackageId;
+    std::string field;
     std::string reason;
 };
 

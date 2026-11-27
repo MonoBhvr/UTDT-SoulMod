@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using UndertaleModLib;
@@ -9,7 +10,7 @@ namespace SoulMod.UmtWorker;
 
 public static class Program
 {
-    private const int ProtocolVersion = 2;
+    private const int ProtocolVersion = 5;
     private const string ParserVersion = "undertalemodlib-0.8.4.1";
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -74,12 +75,25 @@ public static class Program
         Directory.CreateDirectory(request.OutputStagingDirectory);
         using UndertaleData baseData = ReadData(request.BasePath);
         using UndertaleData patchedData = ReadData(request.PatchedPath);
-        Dictionary<string, UndertaleFont> baseFonts = GetNamedFonts(baseData, "base");
-        Dictionary<string, UndertaleFont> patchedFonts = GetNamedFonts(patchedData, "patched");
-        string[] removedNames = baseFonts.Keys.Except(patchedFonts.Keys, StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
-        if (removedNames.Length != 0)
+        var reports = new List<WorkerReport>();
+        if (baseData.UnsupportedBytecodeVersion || patchedData.UnsupportedBytecodeVersion)
         {
-            throw new InvalidDataException($"Base font names are missing from the patched data: {string.Join(", ", removedNames)}.");
+            reports.Add(new WorkerReport { Reason = "UnsupportedBytecodeVersion" });
+        }
+        bool codesAvailable = reports.Count == 0;
+        Dictionary<string, UndertaleFont> baseFonts = GetNamedFonts(baseData, "base", reports);
+        Dictionary<string, UndertaleFont> patchedFonts = GetNamedFonts(patchedData, "patched", reports);
+        List<ChangedTextureResource> textureChanges = TextureCorrelation.Compare(
+            baseData, patchedData, reports,
+            (relativePath, content) => WriteArtifact(request.OutputStagingDirectory, relativePath, content));
+        List<CodeFingerprint> baseCodes = codesAvailable ? SnapshotCodes(baseData, "base", reports) : [];
+        List<CodeFingerprint> patchedCodes = codesAvailable ? SnapshotCodes(patchedData, "patched", reports) : [];
+        List<ChangedSpriteResource> sprites = SnapshotSprites(baseData, patchedData, request.OutputStagingDirectory, reports);
+        List<ChangedAudioResource> audio = SnapshotAudio(baseData, patchedData, request.OutputStagingDirectory, reports);
+        string[] removedNames = baseFonts.Keys.Except(patchedFonts.Keys, StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
+        foreach (string name in removedNames)
+        {
+            reports.Add(new WorkerReport { Reason = "RenamedOrRemovedFont", Name = name });
         }
 
         var resources = new List<ChangedFontResource>();
@@ -113,6 +127,11 @@ public static class Program
                 Name = name,
                 ChangeKind = changeKind,
                 BaseGraphSha256 = baseDigest,
+                FontSize = patchedFonts[name].EmSize,
+                Bold = patchedFonts[name].Bold,
+                Italic = patchedFonts[name].Italic,
+                RangeFirst = patchedFonts[name].RangeStart,
+                RangeLast = patchedFonts[name].RangeEnd,
                 Metadata = metadata,
                 Atlas = atlas
             });
@@ -124,7 +143,13 @@ public static class Program
             ParserVersion = ParserVersion,
             BaseSha256 = baseHash,
             PatchedSha256 = patchedHash,
-            Resources = resources
+            Resources = resources,
+            BaseCodes = baseCodes,
+            PatchedCodes = patchedCodes,
+            Reports = reports,
+            TextureChanges = textureChanges,
+            Sprites = sprites,
+            Audio = audio
         };
     }
 
@@ -134,19 +159,237 @@ public static class Program
         return UndertaleIO.Read(stream);
     }
 
-    private static Dictionary<string, UndertaleFont> GetNamedFonts(UndertaleData data, string inputName)
+    private static Dictionary<string, UndertaleFont> GetNamedFonts(UndertaleData data, string inputName, List<WorkerReport> reports)
     {
         var fonts = new Dictionary<string, UndertaleFont>(StringComparer.Ordinal);
         foreach (UndertaleFont font in data.Fonts)
         {
             string? name = font.Name?.Content;
-            if (string.IsNullOrWhiteSpace(name) || !fonts.TryAdd(name, font))
+            if (string.IsNullOrWhiteSpace(name))
             {
-                throw new InvalidDataException($"{inputName} has a missing or duplicate font name.");
+                reports.Add(new WorkerReport { Reason = $"MissingFontName:{inputName}" });
+                continue;
+            }
+            if (!fonts.TryAdd(name, font))
+            {
+                reports.Add(new WorkerReport { Reason = "AmbiguousFontName", Name = name });
+                fonts.Remove(name);
             }
         }
 
         return fonts;
+    }
+
+    private static List<ChangedSpriteResource> SnapshotSprites(
+        UndertaleData baseData,
+        UndertaleData patchedData,
+        string stagingDirectory,
+        List<WorkerReport> reports)
+    {
+        var patchedFramePngs = new Dictionary<(string Name, int Frame), byte[]>();
+        List<AssetCorrelation.SpriteSnapshot> baseSnapshots =
+            SnapshotSpriteSide(baseData, null, out List<string?> baseMalformed);
+        List<AssetCorrelation.SpriteSnapshot> patchedSnapshots =
+            SnapshotSpriteSide(patchedData, patchedFramePngs, out List<string?> patchedMalformed);
+        AssetCorrelation.SpriteDiffResult diff = AssetCorrelation.DiffSprites(
+            baseSnapshots, patchedSnapshots, baseMalformed, patchedMalformed);
+        reports.AddRange(diff.Reports);
+
+        var changes = new List<ChangedSpriteResource>();
+        var artifactNames = new HashSet<string>(StringComparer.Ordinal);
+        foreach (AssetCorrelation.SpriteChange change in diff.Changes)
+        {
+            var frames = new List<ChangedSpriteFrame>();
+            foreach (AssetCorrelation.ChangedFrameSnapshot frame in change.ChangedFrames.OrderBy(value => value.Frame))
+            {
+                if (!patchedFramePngs.TryGetValue((change.Name, frame.Frame), out byte[]? png))
+                {
+                    reports.Add(new WorkerReport { Reason = "MalformedSpriteFrame", Name = $"{change.Name}[{frame.Frame}]" });
+                    continue;
+                }
+
+                string safeName = SanitizePathSegment(change.Name);
+                string relativePath = $"assets/sprites/{safeName}_frame{frame.Frame}.png";
+                if (!artifactNames.Add(relativePath))
+                {
+                    throw new InvalidDataException("Distinct sprite names produced the same artifact path.");
+                }
+
+                frames.Add(new ChangedSpriteFrame
+                {
+                    Frame = frame.Frame,
+                    BaseImageSha256 = frame.BaseImageSha256,
+                    BaseGeometrySha256 = frame.BaseGeometrySha256,
+                    ImageSha256 = frame.ImageSha256,
+                    GeometrySha256 = frame.GeometrySha256,
+                    Asset = WriteArtifact(stagingDirectory, relativePath, png)
+                });
+            }
+
+            if (frames.Count == 0)
+            {
+                continue;
+            }
+
+            changes.Add(new ChangedSpriteResource
+            {
+                Name = change.Name,
+                ChangeKind = "replace",
+                BaseGraphSha256 = change.BaseGraphSha256,
+                PatchedGraphSha256 = change.PatchedGraphSha256,
+                Frames = frames
+            });
+        }
+
+        return changes;
+    }
+
+    private static List<AssetCorrelation.SpriteSnapshot> SnapshotSpriteSide(
+        UndertaleData data,
+        Dictionary<(string Name, int Frame), byte[]>? pngCache,
+        out List<string?> malformedNames)
+    {
+        malformedNames = [];
+        var snapshots = new List<AssetCorrelation.SpriteSnapshot>();
+        using var textureWorker = new TextureWorker();
+        foreach (UndertaleSprite sprite in data.Sprites)
+        {
+            string? name = sprite.Name?.Content;
+            var frames = new List<AssetCorrelation.SpriteFrameSnapshot>();
+            bool malformed = string.IsNullOrWhiteSpace(name);
+            int frameIndex = 0;
+            foreach (UndertaleSprite.TextureEntry textureEntry in sprite.Textures)
+            {
+                try
+                {
+                    UndertaleTexturePageItem texturePageItem = textureEntry.Texture
+                        ?? throw new InvalidDataException($"Sprite '{name}' frame {frameIndex} has no texture page item.");
+                    if (texturePageItem.TexturePage is null)
+                    {
+                        throw new InvalidDataException($"Sprite '{name}' frame {frameIndex} is disconnected from its texture page.");
+                    }
+
+                    string geometrySha256 = TextureCorrelation.HashTexturePageItem(texturePageItem);
+                    byte[] png = TextureCorrelation.ExportFramePng(textureWorker, texturePageItem);
+                    frames.Add(new AssetCorrelation.SpriteFrameSnapshot(frameIndex, geometrySha256, HashBytes(png)));
+                    pngCache?.TryAdd((name!, frameIndex), png);
+                }
+                catch (InvalidDataException)
+                {
+                    malformed = true;
+                }
+
+                frameIndex++;
+            }
+
+            if (malformed)
+            {
+                malformedNames.Add(name);
+                continue;
+            }
+
+            snapshots.Add(new AssetCorrelation.SpriteSnapshot(name!, frames));
+        }
+
+        return snapshots.OrderBy(snapshot => snapshot.Name, StringComparer.Ordinal).ToList();
+    }
+
+    private static List<ChangedAudioResource> SnapshotAudio(
+        UndertaleData baseData,
+        UndertaleData patchedData,
+        string stagingDirectory,
+        List<WorkerReport> reports)
+    {
+        var patchedAudioBytes = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        List<AssetCorrelation.AudioSnapshot> baseSnapshots =
+            SnapshotAudioSide(baseData, null, out List<string?> baseMalformed);
+        List<AssetCorrelation.AudioSnapshot> patchedSnapshots =
+            SnapshotAudioSide(patchedData, patchedAudioBytes, out List<string?> patchedMalformed);
+        AssetCorrelation.AudioDiffResult diff = AssetCorrelation.DiffAudio(
+            baseSnapshots, patchedSnapshots, baseMalformed, patchedMalformed);
+        reports.AddRange(diff.Reports);
+
+        var changes = new List<ChangedAudioResource>();
+        var artifactNames = new HashSet<string>(StringComparer.Ordinal);
+        foreach (AssetCorrelation.AudioChange change in diff.Changes)
+        {
+            if (!patchedAudioBytes.TryGetValue(change.Name, out byte[]? content))
+            {
+                reports.Add(new WorkerReport { Reason = "MalformedAudioContent", Name = change.Name });
+                continue;
+            }
+
+            string safeName = SanitizePathSegment(change.Name);
+            string relativePath = $"assets/audio/{safeName}.bin";
+            if (!artifactNames.Add(relativePath))
+            {
+                throw new InvalidDataException("Distinct audio names produced the same artifact path.");
+            }
+
+            changes.Add(new ChangedAudioResource
+            {
+                Name = change.Name,
+                ChangeKind = "replace",
+                BaseContentSha256 = change.BaseContentSha256,
+                ContentSha256 = change.ContentSha256,
+                Format = change.Format,
+                Asset = WriteArtifact(stagingDirectory, relativePath, content)
+            });
+        }
+
+        return changes;
+    }
+
+    private static List<AssetCorrelation.AudioSnapshot> SnapshotAudioSide(
+        UndertaleData data,
+        Dictionary<string, byte[]>? byteCache,
+        out List<string?> malformedNames)
+    {
+        malformedNames = [];
+        var snapshots = new List<AssetCorrelation.AudioSnapshot>();
+        foreach (UndertaleSound sound in data.Sounds)
+        {
+            string? name = sound.Name?.Content;
+            byte[]? content = sound.AudioFile?.Data;
+            if (string.IsNullOrWhiteSpace(name) || content is null || content.Length == 0)
+            {
+                malformedNames.Add(name);
+                continue;
+            }
+
+            snapshots.Add(new AssetCorrelation.AudioSnapshot(name, HashBytes(content), sound.Type?.Content));
+            byteCache?.TryAdd(name, content);
+        }
+
+        return snapshots.OrderBy(snapshot => snapshot.Name, StringComparer.Ordinal).ToList();
+    }
+
+    private static List<CodeFingerprint> SnapshotCodes(
+        UndertaleData data,
+        string inputName,
+        List<WorkerReport> reports)
+    {
+        var snapshots = new List<CodeFingerprint>();
+        foreach (UndertaleCode code in data.Code)
+        {
+            string? name = code.Name?.Content;
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                reports.Add(new WorkerReport { Reason = $"MissingCodeName:{inputName}" });
+                continue;
+            }
+
+            string bytecode = string.Join('\n', code.Instructions.Select(instruction => instruction.ToString()));
+            snapshots.Add(new CodeFingerprint
+            {
+                Name = name,
+                BytecodeSha256 = HashBytes(Encoding.UTF8.GetBytes(bytecode)),
+                InstructionCount = code.Instructions.Count
+            });
+        }
+
+        return snapshots.OrderBy(snapshot => snapshot.Name, StringComparer.Ordinal)
+            .ThenBy(snapshot => snapshot.BytecodeSha256, StringComparer.Ordinal).ToList();
     }
 
     private static FontSnapshot Snapshot(string name, UndertaleFont font)

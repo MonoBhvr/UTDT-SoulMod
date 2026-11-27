@@ -35,13 +35,23 @@ EXPECTED_PROMOTED_SOURCES = frozenset({
     "src/JsonValidator.cpp",
     "src/GlobalJsonEpoch.cpp",
     "src/OperationsResolver.cpp",
+    "src/MultiModProfile.cpp",
+    "src/OperationCapabilityRegistry.cpp",
     "src/DependencyGraph.cpp",
     "src/YYToolkitAdapter.cpp",
     "src/GameHookEngine.cpp",
+    "src/DrawTextHook.cpp",
+    "src/LocalizationHook.cpp",
+    "src/RestartCoordinator.cpp",
     "src/HookManager.cpp",
     "src/Logger.cpp",
     "src/StringManager.cpp",
     "src/FontManager.cpp",
+    "src/SpriteManager.cpp",
+    "src/SpriteRenderHook.cpp",
+    "src/DeltaruneTagParser.cpp",
+    "src/RuntimeHookExecutor.cpp",
+    "src/CodeReplaceExecutor.cpp",
 })
 
 EXPECTED_EXCLUDED_SOURCES = frozenset({
@@ -60,6 +70,10 @@ ABSOLUTE_PATH_PATTERNS = (
 PROMOTED_VAR = "SOULMOD_RUNTIME_PROMOTED_SOURCES"
 CORE_TARGET = "SoulMod.Runtime.Core"
 PRODUCT_TARGET = "SoulMod.Runtime"
+RVALUE_OBJECT_TARGET = "SoulMod.Runtime.YYRValue"
+RVALUE_IMPL_TOKEN = "${SOULMOD_YYTOOLKIT_ROOT}/YYToolkit/YYTK_Shared_Types.cpp"
+RVALUE_IMPL_VAR = "SOULMOD_RUNTIME_YYTOOLKIT_RVALUE_SOURCE"
+TEST_DOUBLE_BASENAME = "YYToolkitRValueTestDouble.cpp"
 TARGET_SOURCE_SCOPES = ("PRIVATE", "PUBLIC", "INTERFACE")
 
 
@@ -262,6 +276,40 @@ def validate(cmake_path: Path = RUNTIME_CMAKE,
         r"target_link_libraries\(\s*SoulMod\.Runtime\s+PRIVATE\s+psapi\s+bcrypt\s*\)", cleaned))
     result.record("product_links_core_system_libraries", product_links_system_libraries,
                   "the DLL must explicitly link psapi and bcrypt used by Core objects")
+
+    rvalue_linkage = (
+        RVALUE_IMPL_VAR in cleaned
+        and RVALUE_IMPL_TOKEN in cleaned
+        and bool(re.search(
+            r"add_library\(\s*" + re.escape(RVALUE_OBJECT_TARGET)
+            + r"\s+OBJECT\s+\"?\$\{" + RVALUE_IMPL_VAR + r"\}",
+            cleaned))
+        and "$<TARGET_OBJECTS:SoulMod.Runtime.YYRValue>" in cleaned
+    )
+    result.record("product_links_real_rvalue_implementation", rvalue_linkage,
+                  "the SHARED product target must compile the real YYTK RValue "
+                  "implementation unit from SOULMOD_YYTOOLKIT_ROOT; the test "
+                  "double never satisfies the product link")
+
+    result.record("test_double_excluded_from_product_cmake",
+                  TEST_DOUBLE_BASENAME not in cleaned,
+                  "the RValue test double belongs to tests/CMakeLists.txt only")
+
+    localization_path = cmake_path.parent / "src" / "LocalizationHook.cpp"
+    localization_text = localization_path.read_text(encoding="utf-8") if localization_path.is_file() else ""
+    localization_is_named_routine_executor = all(token in localization_text for token in (
+        '"gml_Script_scr_84_get_lang_string"',
+        '"scr_84_get_lang_string"',
+        "StringManager::Instance().GetReplacement",
+        "std::u8string_view",
+        'ReadGlobalString("lang")',
+        '"en"',
+        '"[PHASE1_MISSING_KEY] key="',
+    ))
+    result.record("localization_hook_named_routine_executor",
+                  localization_is_named_routine_executor,
+                  "Phase 1 localization must use named routine fallback, StringManager, UTF-8 RValue, "
+                  "English bypass, and missing-key fallback logging")
 
     epoch_path = cmake_path.parent / "src" / "GlobalJsonEpoch.cpp"
     epoch_text = epoch_path.read_text(encoding="utf-8") if epoch_path.is_file() else ""

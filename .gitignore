@@ -11,6 +11,7 @@
 
 # ---- Generated build trees ----
 runtime/build/
+runtime/build-task*
 artifacts/
 **/bin/
 **/obj/
@@ -67,3 +68,21 @@ ehthumbs.db
 
 # ---- Accidental empty stub file at repo root ----
 /dotnet
+
+# ---- Game binaries: never track new ones (see RETIRED decision) ----
+# The two pre-existing derived fixtures below stay for now; everything else *.win is blocked.
+*.win
+!tests/fixtures/mods-legacy/test/dtkr_diff/data_dtkr_ch1.win
+
+# ---- Fonts & audio: game-derived assets never enter the repo ----
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.fnt
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac

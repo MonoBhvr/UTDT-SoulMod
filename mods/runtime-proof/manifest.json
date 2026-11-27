@@ -3,13 +3,13 @@
   "id": "soulmod.runtime-proof.chapter1",
   "name": "SoulMod Chapter 1 Runtime Proof",
   "version": "0.1.0",
-  "targetFile": "DELTARUNE.exe",
-  "targetDataSha256": "82c2bb61b8d78cd287120f6301588fecba34ec5a890bac711b7a8774c760ec70",
+  "targetFile": "data.win",
+  "targetDataSha256": "82a7041a530407c5f17e439a97bdf53e4a24e30775a7ecbc2879369b9d2441d6",
   "targets": [
     {
       "id": "deltarune.chapter1",
-      "targetFile": "DELTARUNE.exe",
-      "targetDataSha256": "82c2bb61b8d78cd287120f6301588fecba34ec5a890bac711b7a8774c760ec70"
+      "targetFile": "data.win",
+      "targetDataSha256": "82a7041a530407c5f17e439a97bdf53e4a24e30775a7ecbc2879369b9d2441d6"
     }
   ],
   "operationsFile": "operations.json",

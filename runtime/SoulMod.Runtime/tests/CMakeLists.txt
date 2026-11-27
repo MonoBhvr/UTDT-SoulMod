@@ -12,9 +12,19 @@ add_executable(SoulModRuntimeDependencyGraphTests DependencyGraphTests.cpp ${SOU
 target_link_libraries(SoulModRuntimeDependencyGraphTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
 add_test(NAME SoulModRuntime.DependencyGraph COMMAND SoulModRuntimeDependencyGraphTests)
 
+add_executable(SoulModRuntimeLoadGraphValidationTests LoadGraphValidationTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeLoadGraphValidationTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+target_compile_definitions(SoulModRuntimeLoadGraphValidationTests PRIVATE
+    SOULMOD_LOAD_GRAPH_FIXTURES="${CMAKE_SOURCE_DIR}/../tests/fixtures/load-graph")
+add_test(NAME SoulModRuntime.LoadGraphValidation COMMAND SoulModRuntimeLoadGraphValidationTests)
+
 add_executable(SoulModRuntimeOperationsResolverTests OperationsResolverTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
 target_link_libraries(SoulModRuntimeOperationsResolverTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
 add_test(NAME SoulModRuntime.OperationsResolver COMMAND SoulModRuntimeOperationsResolverTests)
+
+add_executable(SoulModRuntimeStringManagerTests StringManagerTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeStringManagerTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.StringManager COMMAND SoulModRuntimeStringManagerTests)
 
 add_executable(SoulModRuntimePackageParserTests PackageParserTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
 target_link_libraries(SoulModRuntimePackageParserTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
@@ -39,3 +49,49 @@ add_test(NAME SoulModRuntime.Parity COMMAND SoulModRuntimeParityTests)
 add_executable(SoulModRuntimeLoggerTests LoggerTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
 target_link_libraries(SoulModRuntimeLoggerTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
 add_test(NAME SoulModRuntime.LoggerTests COMMAND SoulModRuntimeLoggerTests)
+
+add_executable(RestartCoordinatorTests RestartCoordinatorTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(RestartCoordinatorTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.RestartCoordinator COMMAND RestartCoordinatorTests)
+
+add_executable(SoulModRuntimeLocalizationHookTests LocalizationHookTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeLocalizationHookTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.LocalizationHook COMMAND SoulModRuntimeLocalizationHookTests)
+
+add_executable(SoulModRuntimeDrawTextHookTests DrawTextHookTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeDrawTextHookTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.DrawTextHook COMMAND SoulModRuntimeDrawTextHookTests)
+
+add_executable(SoulModRuntimeDeltaruneTagParserTests DeltaruneTagParserTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeDeltaruneTagParserTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+target_compile_definitions(SoulModRuntimeDeltaruneTagParserTests PRIVATE
+    SOULMOD_DELTARUNE_TAG_FIXTURE="${CMAKE_SOURCE_DIR}/../tests/fixtures/deltarune-tags/cases.json")
+add_test(NAME SoulModRuntime.DeltaruneTagParser COMMAND SoulModRuntimeDeltaruneTagParserTests)
+
+add_executable(SoulModRuntimeHookExecutorTests RuntimeHookExecutorTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeHookExecutorTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.HookExecutor COMMAND SoulModRuntimeHookExecutorTests)
+
+add_executable(SoulModRuntimeCodeReplaceExecutorTests CodeReplaceExecutorTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeCodeReplaceExecutorTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.CodeReplaceExecutor COMMAND SoulModRuntimeCodeReplaceExecutorTests)
+
+add_executable(SoulModRuntimeSpriteExecutorTests SpriteExecutorTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeSpriteExecutorTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.SpriteExecutor COMMAND SoulModRuntimeSpriteExecutorTests)
+
+add_executable(SoulModRuntimeOperationCapabilityRegistryTests OperationCapabilityRegistryTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeOperationCapabilityRegistryTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.OperationCapabilityRegistry COMMAND SoulModRuntimeOperationCapabilityRegistryTests)
+
+add_executable(SoulModRuntimeMultiModProfileTests MultiModProfileTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeMultiModProfileTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.MultiModProfile COMMAND SoulModRuntimeMultiModProfileTests)
+
+add_executable(SoulModRuntimeFontManagerTests FontManagerTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeFontManagerTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.FontManager COMMAND SoulModRuntimeFontManagerTests)
+
+add_executable(SoulModRuntimeEpochReadinessTests EpochReadinessTests.cpp ${SOULMOD_RUNTIME_TEST_DOUBLE})
+target_link_libraries(SoulModRuntimeEpochReadinessTests PRIVATE SoulMod.Runtime.Core psapi bcrypt)
+add_test(NAME SoulModRuntime.EpochReadiness COMMAND SoulModRuntimeEpochReadinessTests)

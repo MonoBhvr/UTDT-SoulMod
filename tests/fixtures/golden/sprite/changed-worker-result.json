@@ -1,0 +1,34 @@
+{
+  "protocolVersion": 5,
+  "parserVersion": "undertalemodlib-0.8.4.1",
+  "baseSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "patchedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": [],
+  "baseCodes": [],
+  "patchedCodes": [],
+  "reports": [],
+  "textureChanges": [],
+  "sprites": [
+    {
+      "type": "sprite",
+      "name": "spr_hero",
+      "changeKind": "replace",
+      "baseGraphSha256": "abababababababababababababababababababababababababababababababab",
+      "patchedGraphSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "frames": [
+        {
+          "frame": 0,
+          "baseImageSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "baseGeometrySha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "imageSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "geometrySha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "asset": {
+            "relativePath": "assets/sprites/spr_hero_frame0.png",
+            "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          }
+        }
+      ]
+    }
+  ],
+  "audio": []
+}

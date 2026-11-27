@@ -52,9 +52,35 @@ A `.soulmod` is a ZIP containing `manifest.json`, its declared `operations.json`
 ]
 ```
 
-Asset-bearing operations (`global.json.load`, `resource.redirect`, `resource.replace`, `resource.add`, and `font.register`) require `assetPath` and an exact 64-character SHA-256. Packing and ZIP reading verify that the contained asset exists and matches that hash.
+Asset-bearing operations (`global.json.load`, `resource.redirect`, `resource.replace`, `resource.add`, `font.register`, `sprite.replace`, `sprite.frame.replace`, and `audio.replace`) require `assetPath` and an exact 64-character SHA-256. Packing and ZIP reading verify that the contained asset exists and matches that hash.
 
 `string.replace` requires `precondition.expectedValue` and `value`. `resource.replace` requires `precondition.sha256`. `font.register` requires `selector.size`, `bold`, `italic`, `first`, and `last`. `font.redirect` targets `font`, has a `value`, and has no selector.
+
+### Runtime Capability Registry
+
+The runtime registry enumerates every schema operation exactly once. An executable kind participates in the normal prepare, verified asset allocation, commit, and rollback lifecycle. A deferred kind is rejected during resolution with `CapabilityUnavailable` and the stable reason `requires-runtime-support`; it is never accepted into an execution plan.
+
+| Operation | Runtime status | Binding |
+| --- | --- | --- |
+| `string.replace` | executable | `StringManager` |
+| `string.add` | executable | `StringManager` |
+| `code.replace` | executable or typed manual review | fingerprinted detour |
+
+Every GameMaker object/room/script code body (`scr_*` scripts and `gml_Object_*` / `gml_Room_*` event code) is one named CODE entry. Line-level GML edits are therefore grouped as whole-function `CODE[name]` candidates; there is no separate line-level runtime unit. The runtime validates the whole-function fingerprint and either installs one reversible host hook or returns typed manual review when the routine or payload is missing.
+| `resource.redirect` | executable | `CreateFileW` redirect |
+| `resource.replace` | deferred | `requires-runtime-support` |
+| `resource.add` | deferred | `requires-runtime-support` |
+| `sprite.replace` | executable | semantic `draw_sprite` redirect |
+| `sprite.frame.replace` | executable | semantic `draw_sprite` redirect |
+| `font.register` | executable | virtual font manager |
+| `font.redirect` | executable | font manager |
+| `texture.replace` | deferred | `requires-runtime-support` |
+| `audio.replace` | executable | verified `CreateFileW` redirect |
+| `hook.before` | executable | named runtime hook |
+| `hook.after` | executable | named runtime hook |
+| `hook.replace` | executable | named runtime hook |
+| `call.argument.replace` | deferred | `requires-runtime-support` |
+| `global.json.load` | executable | guarded JSON epoch |
 
 ### `global.json.load`
 

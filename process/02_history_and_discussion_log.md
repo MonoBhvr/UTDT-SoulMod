@@ -1,5 +1,7 @@
 # 02. 종합 개발 이력 및 기술 토의 기록 (History & Discussion Log)
 
+> **현재 상태 주석, 2026-09-14:** 아래 내용은 당시 결과와 실패를 보존한 역사 기록입니다. 현재 capability는 [모드 포맷 상태표](../docs/mod-format.md)를 기준으로 하며, native mod DLL 연동은 [Modder C API](../docs/mod-api.md)를 기준으로 합니다. 기록의 live injection 또는 visual verification을 현재 release capability로 확대 해석하지 않습니다.
+
 ## 1. 단계별 개발 진행 역경 및 기술 이력 (Chronological History)
 
 ### 1.1 초기 기반 구축 단계 (Stage A ~ Stage D)

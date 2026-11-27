@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools" / "build_windows.ps1"
 WORKER_PROJECT = ROOT / "converter" / "SoulMod.UmtWorker" / "SoulMod.UmtWorker.csproj"
+CONVERTER_SOLUTION = ROOT / "converter" / "SoulMod.Converter.sln"
 README = ROOT / "README.md"
 
 
@@ -78,6 +79,17 @@ def test_worker_project_contract() -> None:
         raise AssertionError("worker project still contains the machine-specific scratch/lib hint path")
 
 
+def test_solution_build_admits_worker_with_its_dependency_directory() -> None:
+    solution = CONVERTER_SOLUTION.read_text(encoding="utf-8")
+    script = SCRIPT.read_text(encoding="utf-8")
+    require(solution, '"SoulMod.UmtWorker", "SoulMod.UmtWorker\\SoulMod.UmtWorker.csproj"', "worker solution admission")
+    require(solution, "SoulMod.UmtWorker", "worker solution build configuration")
+    build_start = script.index("function Build-Converter")
+    build_end = script.index("function Build-Runtime")
+    build_lane = script[build_start:build_end]
+    require(build_lane, "-p:UmtWorkerDependencyDirectory=$script:UmtDependencyDirectory", "worker dependency forwarded to solution build")
+
+
 def test_converter_test_project_declares_worker_prerequisite() -> None:
     root = ElementTree.parse(ROOT / "converter" / "SoulMod.Converter.Tests" / "SoulMod.Converter.Tests.csproj").getroot()
     targets = [element for element in root if element.tag == "Target"]
@@ -103,6 +115,7 @@ def test_documented_invocation_contract() -> None:
 def main() -> None:
     test_entrypoint_contract()
     test_worker_project_contract()
+    test_solution_build_admits_worker_with_its_dependency_directory()
     test_converter_test_project_declares_worker_prerequisite()
     test_documented_invocation_contract()
     print("RESULT: PASS")

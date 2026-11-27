@@ -10,7 +10,7 @@ namespace YYTK { struct YYTKInterface; }
 
 namespace SoulMod {
 
-enum class JsonEpochState { Pending, Applying, Applied, Failed };
+enum class JsonEpochState { Inactive, Pending, Applying, Applied, Failed };
 enum class JsonApplyResult { Applied, NotReady, AlreadyApplied, AlreadyApplying, Failed };
 enum class JsonReadiness { Ready, NotReady, Failed };
 
@@ -19,6 +19,12 @@ struct JsonGlobalLoad {
     std::vector<std::string> mirrors;
     std::filesystem::path assetPath;
     std::string assetSha256;
+    std::string modId;
+};
+
+struct JsonStringEntry {
+    std::string key;
+    std::string value;
 };
 
 class JsonEpoch;
@@ -40,11 +46,17 @@ class JsonEpoch {
 public:
     JsonEpoch() = default;
     JsonEpochState State() const;
+    void RestoreState(JsonEpochState state);
+    void RestorePublishedStrings(std::vector<JsonStringEntry> entries, std::string modId);
+    const std::vector<JsonStringEntry>& PublishedStrings() const;
+    const std::string& PublisherModId() const;
     bool Deactivate();
     JsonApplyResult Apply(const JsonGlobalLoad& load, JsonGlobalHost& host, std::string& error);
 
 private:
     std::atomic<JsonEpochState> state_{JsonEpochState::Pending};
+    std::vector<JsonStringEntry> publishedStrings_;
+    std::string publisherModId_;
 };
 
 }

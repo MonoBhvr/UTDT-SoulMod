@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\ModLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\PackageValidation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\JsonValidator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\GlobalJsonEpoch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\OperationsResolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\MultiModProfile.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\OperationCapabilityRegistry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\DependencyGraph.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\YYToolkitAdapter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\GameHookEngine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\DrawTextHook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\LocalizationHook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\RestartCoordinator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\HookManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\RuntimeHookExecutor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\CodeReplaceExecutor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\Logger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\StringManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\FontManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\SpriteManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\SpriteRenderHook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\src\DeltaruneTagParser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{72988011-9431-35D4-8892-D8DF71DE19C3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

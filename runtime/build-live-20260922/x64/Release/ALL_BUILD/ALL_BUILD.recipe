@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\x64\Release\ZERO_CHECK</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\RestartCoordinatorTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\Release\SoulMod.Runtime.dll</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeCodeReplaceExecutorTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeDeltaruneTagParserTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeDependencyGraphTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeDrawTextHookTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeFontManagerTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeGlobalJsonEpochTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeHookExecutorTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeJsonAndPackageValidationTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeLoadGraphValidationTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeLocalizationHookTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeLoggerTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeMultiModProfileTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeOperationCapabilityRegistryTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeOperationsResolverTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimePackageParserTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeParityTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeSpriteExecutorTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeStringManagerTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\SoulModRuntimeYYToolkitAdapterTests.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>D:\UTDT-SoulMod\runtime\build-live-20260922\x64\Release\ALL_BUILD</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

@@ -140,6 +140,12 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    if arguments is not None and not arguments:
+        parser().print_help()
+        return 0
+    if arguments is None and len(sys.argv) == 1:
+        parser().print_help()
+        return 0
     options = parser().parse_args(arguments)
     if options.command == "fixture-gate":
         return fixture_gate(options.root, options.provisioned)

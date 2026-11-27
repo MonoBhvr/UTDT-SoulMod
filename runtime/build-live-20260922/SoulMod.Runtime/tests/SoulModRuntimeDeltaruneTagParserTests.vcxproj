@@ -1,0 +1,370 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5820CCF3-58F2-3C2D-B56E-BD4513AC508C}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>SoulModRuntimeDeltaruneTagParserTests</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">SoulModRuntimeDeltaruneTagParserTests.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">SoulModRuntimeDeltaruneTagParserTests</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">SoulModRuntimeDeltaruneTagParserTests.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">SoulModRuntimeDeltaruneTagParserTests</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">SoulModRuntimeDeltaruneTagParserTests.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">SoulModRuntimeDeltaruneTagParserTests</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">SoulModRuntimeDeltaruneTagParserTests.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">SoulModRuntimeDeltaruneTagParserTests</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;SOULMOD_DELTARUNE_TAG_FIXTURE="D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;SOULMOD_DELTARUNE_TAG_FIXTURE=\"D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json\";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>psapi.lib;bcrypt.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/Debug/SoulModRuntimeDeltaruneTagParserTests.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/Debug/SoulModRuntimeDeltaruneTagParserTests.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE="D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE=\"D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json\";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>psapi.lib;bcrypt.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/Release/SoulModRuntimeDeltaruneTagParserTests.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/Release/SoulModRuntimeDeltaruneTagParserTests.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE="D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE=\"D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json\";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>psapi.lib;bcrypt.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/MinSizeRel/SoulModRuntimeDeltaruneTagParserTests.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/MinSizeRel/SoulModRuntimeDeltaruneTagParserTests.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE="D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SOULMOD_DELTARUNE_TAG_FIXTURE=\"D:/UTDT-SoulMod/runtime/../tests/fixtures/deltarune-tags/cases.json\";WIN32_LEAN_AND_MEAN;NOMINMAX;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\UTDT-SoulMod\runtime\SoulMod.Runtime\include;D:\UTDT-SoulMod\scratch\AurieFramework\Aurie\TestModule\source;D:\UTDT-SoulMod\scratch\AurieFramework\YYToolkit\ExamplePlugin\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>psapi.lib;bcrypt.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/RelWithDebInfo/SoulModRuntimeDeltaruneTagParserTests.lib</ImportLibrary>
+      <ProgramDataBaseFile>D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/RelWithDebInfo/SoulModRuntimeDeltaruneTagParserTests.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\tests\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/UTDT-SoulMod/runtime/SoulMod.Runtime/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/UTDT-SoulMod/runtime -BD:/UTDT-SoulMod/runtime/build-live-20260922 --check-stamp-file D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/UTDT-SoulMod/runtime/SoulMod.Runtime/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/UTDT-SoulMod/runtime -BD:/UTDT-SoulMod/runtime/build-live-20260922 --check-stamp-file D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/UTDT-SoulMod/runtime/SoulMod.Runtime/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/UTDT-SoulMod/runtime -BD:/UTDT-SoulMod/runtime/build-live-20260922 --check-stamp-file D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/UTDT-SoulMod/runtime/SoulMod.Runtime/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/UTDT-SoulMod/runtime -BD:/UTDT-SoulMod/runtime/build-live-20260922 --check-stamp-file D:/UTDT-SoulMod/runtime/build-live-20260922/SoulMod.Runtime/tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\tests\DeltaruneTagParserTests.cpp" />
+    <ClCompile Include="D:\UTDT-SoulMod\runtime\SoulMod.Runtime\tests\YYToolkitRValueTestDouble.cpp" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\ModLoader.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\PackageValidation.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\JsonValidator.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\GlobalJsonEpoch.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\OperationsResolver.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\MultiModProfile.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\OperationCapabilityRegistry.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\DependencyGraph.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\YYToolkitAdapter.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\GameHookEngine.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\DrawTextHook.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\LocalizationHook.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\RestartCoordinator.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\HookManager.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\RuntimeHookExecutor.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\CodeReplaceExecutor.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\Logger.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\StringManager.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\FontManager.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\SpriteManager.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\SpriteRenderHook.obj" />
+    <Object Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.dir\$(Configuration)\DeltaruneTagParser.obj" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\UTDT-SoulMod\runtime\build-live-20260922\ZERO_CHECK.vcxproj">
+      <Project>{128385D1-F8A1-3026-B392-630E1F6C98DF}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\UTDT-SoulMod\runtime\build-live-20260922\SoulMod.Runtime\SoulMod.Runtime.Core.vcxproj">
+      <Project>{454849E3-BAFF-313D-AECC-DCA465D0FC85}</Project>
+      <Name>SoulMod.Runtime.Core</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

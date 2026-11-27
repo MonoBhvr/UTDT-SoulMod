@@ -22,7 +22,7 @@ public:
     std::map<std::string, std::string> snapshots;
 
     SoulMod::JsonReadiness IsReady(std::string_view name, std::string&) override { return values.contains(std::string(name)) ? SoulMod::JsonReadiness::Ready : SoulMod::JsonReadiness::NotReady; }
-    bool ReadVerifiedJson(std::string& json, std::string&) override { json = "{}"; return read; }
+    bool ReadVerifiedJson(std::string& json, std::string&) override { json = R"({"epoch":"value"})"; return read; }
     bool DecodeJson(std::string_view, std::string&) override { return decode; }
     bool Snapshot(std::string_view name, std::string&) override { if (!snapshot) return false; snapshots[std::string(name)] = values[std::string(name)]; return true; }
     bool WriteDecoded(std::string_view name, std::string&) override { if (name == failWrite) return false; values[std::string(name)] = "decoded"; return true; }

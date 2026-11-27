@@ -1,5 +1,7 @@
 # 05. 기존 코드베이스 세부 분석 및 구현 설명 (Codebase Walkthrough)
 
+> **현재 상태 주석, 2026-09-14:** 이 walkthrough의 일부 경로와 `ModuleMain.cpp` 설명은 historical scratch oracle을 가리킵니다. 현재 production graph는 `runtime/SoulMod.Runtime/src/`의 promoted sources이며 Aurie `MmCreateHook`과 `CreateFileW` IAT redirect를 사용합니다. SafetyHook, 고정 주소, 설치 파일 수정, live game parity는 현재 구현 주장에 포함되지 않습니다. 현재 operation 상태는 [모드 포맷 상태표](../docs/mod-format.md), native mod DLL 경계는 [Modder C API](../docs/mod-api.md)를 기준으로 합니다.
+
 ## 1. 코드베이스 구조 개요 (Codebase Overview)
 
 UTDT-SoulMod의 핵심 C++ 플러그인 구현체는 `scratch/AurieFramework/SoulModPlugin/source/ModuleMain.cpp` 및 조력 헤더 파일들(`RuntimeOperations.hpp`, `GlobalJsonLoad.hpp`, `RestartCoordinator.hpp`)로 구성되며, Aurie 모듈 시스템 및 YYToolkit API를 활용하여 GameMaker 2.x x64 런타임 엔진을 제어합니다.

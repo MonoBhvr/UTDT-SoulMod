@@ -1,0 +1,26 @@
+{
+  "protocolVersion": 5,
+  "parserVersion": "undertalemodlib-0.8.4.1",
+  "baseSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "patchedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": [],
+  "baseCodes": [],
+  "patchedCodes": [],
+  "reports": [],
+  "textureChanges": [],
+  "sprites": [],
+  "audio": [
+    {
+      "type": "audio",
+      "name": "snd_broken",
+      "changeKind": "replace",
+      "baseContentSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contentSha256": "not-a-hash",
+      "format": ".ogg",
+      "asset": {
+        "relativePath": "assets/audio/snd_broken.bin",
+        "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ internal static class TestSupport
     public const string DataWinName = "data.win";
 }
 
-internal enum OverlapKind { TargetEqualsSource, TargetInsideSource, SourceInsideTarget }
+public enum OverlapKind { TargetEqualsSource, TargetInsideSource, SourceInsideTarget }
 
 internal sealed class FakeInstall : IDisposable
 {

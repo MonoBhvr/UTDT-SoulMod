@@ -4,7 +4,7 @@
 
 ## 1. Overview & Usage Categorization
 
-This document records third-party frameworks, libraries, and tools utilized during the research and implementation of the UTDT-SoulMod runtime engine.
+This document records third-party frameworks, libraries, and tools used by the current implementation and its build lanes. It does not grant permission to redistribute game files or undocumented runtime components.
 
 ### Usage Mode Categorization:
 - **Aurie Framework**: **[Dynamic Dependency / Native Loader Subsystem]**
@@ -41,10 +41,13 @@ This document records third-party frameworks, libraries, and tools utilized duri
 - **License**: GNU General Public License v3.0 (GPLv3)
 - **Usage**: Offline data file (`data.win`) analysis, chunk extraction (`FONT`, `TXTR`, `TPAG`, `CODE`), and GML bytecode decompilation.
 
+### D. Build-time worker dependencies
+
+The `SoulMod.UmtWorker` project consumes the dependency files supplied through `UmtWorkerDependencyDirectory`: `Underanalyzer.dll`, `Magick.NET.Core.dll`, `Magick.NET-Q8-AnyCPU.dll`, `Magick.Native-Q8-x64.dll`, and `ICSharpCode.SharpZipLib.dll`, in addition to `UndertaleModLib.dll`. These files are not vendored in this repository. Their versions and license texts must be supplied and verified by the build environment before redistribution. No new dependency license is asserted here beyond the component records above.
+
 ---
 
 ## 3. License & Redistribution Terms
 
-1. **Research & Development Phase**: All 3rd-party headers and build scripts are used in accordance with GPLv3 terms for dynamic module binding.
-2. **Production Deployment Strategy**: Final deployment architecture will separate game content redirection from loader binaries, ensuring 0-byte modifications to game data assets (`data.win`, `.ogg`, `lang_ja.json`).
-
+1. **Research & Development Phase**: The listed framework and library records describe the current declared use. Redistribution must follow each component's applicable license and include its license text.
+2. **Production Deployment Strategy**: Runtime deployment is limited to a managed execution copy. The installed game directory, including `data.win`, is treated as read-only input and is never modified by the execution-copy preparation path.

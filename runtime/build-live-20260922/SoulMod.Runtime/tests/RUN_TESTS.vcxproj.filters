@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\UTDT-SoulMod\runtime\build-live-20260922\CMakeFiles\04904396e458e148b99b196f3ddcc237\RUN_TESTS_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{CDCFC5AB-B397-3364-ACCA-F4BF638DF7AB}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

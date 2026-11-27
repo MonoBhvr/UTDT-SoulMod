@@ -1,5 +1,7 @@
 # 03. 향후 로드맵, 남은 과제 및 세부 이행 계획 (Future Roadmap & Next Steps)
 
+> **현재 상태 주석, 2026-09-14:** localization, tag parser, package resolver, sprite redirect, C API, CI 일부는 구현되었지만 실제 게임 및 visual parity는 검증되지 않았습니다. STRG identity, Windows CSX isolation, CODE payload, 안전한 launcher deployment와 일부 asset operations는 보류 또는 차단 상태입니다. 상세 operation 상태는 [모드 포맷 상태표](../docs/mod-format.md), native mod DLL 경계는 [Modder C API](../docs/mod-api.md)를 참조하십시오.
+
 ## 1. 프로젝트 현황 요약 (Current Status Summary)
 
 현재 UTDT-SoulMod 프로젝트는 **Stage F-6 (Native GameMaker Font Pipeline 최종 검증 및 DTKR 런타임 한글 패치 기틀 완성)** 단계까지 통과한 상태입니다. 

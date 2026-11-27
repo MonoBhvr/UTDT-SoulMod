@@ -1,5 +1,7 @@
 # 08. Phase 3 & Phase 4 세부 구현 청사진 (Phase 3 & 4 Blueprint & Spec)
 
+> **현재 상태 주석, 2026-09-14:** dependency resolver, sprite redirect, capability registry, GamePathDetector, and optional CI lane are implemented. `resource.replace`, `resource.add`, `texture.replace`, and `call.argument.replace` remain deferred; CODE output is conservative manual review. Windows CSX isolation, STRG semantic identity, safe Aurie launcher deployment, and full one-click launch remain blocked. The historical `build-verify.yml` reference is superseded by `.github/workflows/contract-and-windows.yml`. 상세 operation 상태는 [모드 포맷 상태표](../docs/mod-format.md), native mod DLL 경계는 [Modder C API](../docs/mod-api.md)를 참조하십시오.
+
 ## 1. 개요 (Overview)
 
 본 문서는 **UTDT-SoulMod** 프로젝트의 후반기 고도화 단계인 **Phase 3 (SoulMod 모드 로더 에코시스템 및 동적 에셋 주입)** 및 **Phase 4 (패키징, 원클릭 인스톨러 및 CI/CD 자동화)**에 대한 세부 아키텍처, C++ 클래스 설계, 모드 로딩 알고리즘, 레지스트리 자동 탐지 알고리즘 및 GitHub Actions CI/CD 워크플로우를 완벽하게 정의한 **후반기 개발 명세서(Implementation Blueprint)**입니다.

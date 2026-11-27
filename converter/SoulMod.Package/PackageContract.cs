@@ -126,6 +126,9 @@ internal static partial class PackageContract
             case OperationKind.ResourceReplace:
                 if (!IsSha256(operation.Precondition?.Sha256)) Fail("resource.replace requires a sha256 precondition.");
                 break;
+            case OperationKind.CodeReplace:
+                ValidateCodeReplaceOperation(operation);
+                break;
             case OperationKind.GlobalJsonLoad:
                 ValidateGlobalJsonOperation(operation);
                 break;
@@ -154,11 +157,41 @@ internal static partial class PackageContract
         if (operation.Target.Type != "font") Fail("Malformed font.register selector.");
         Dictionary<string, object> selector = operation.Selector ?? throw new InvalidDataException("Malformed font.register selector.");
         string[] required = ["size", "bold", "italic", "first", "last"];
-        if (required.Any(key => !selector.ContainsKey(key)) || selector.Keys.Any(key => !required.Contains(key))) Fail("Malformed font.register selector.");
+        string[] allowed = [.. required, "advance", "width", "lineHeight", "offsetY"];
+        if (required.Any(key => !selector.ContainsKey(key)) || selector.Keys.Any(key => !allowed.Contains(key))) Fail("Malformed font.register selector.");
         if (!TryGetInt(selector, "size", out int size) || !TryGetInt(selector, "first", out int first) || !TryGetInt(selector, "last", out int last) ||
             !TryGetBoolean(selector, "bold") || !TryGetBoolean(selector, "italic") || size < 1 || first < 0 || last < first)
         {
             Fail("Malformed font.register selector.");
+        }
+        ValidateOptionalFontMetric(selector, "advance", 1, short.MaxValue);
+        ValidateOptionalFontMetric(selector, "width", 1, short.MaxValue);
+        ValidateOptionalFontMetric(selector, "lineHeight", 1, short.MaxValue);
+        ValidateOptionalFontMetric(selector, "offsetY", short.MinValue, short.MaxValue);
+    }
+
+    private static void ValidateOptionalFontMetric(Dictionary<string, object> selector, string name, int minimum, int maximum)
+    {
+        if (selector.ContainsKey(name) && (!TryGetInt(selector, name, out int value) || value < minimum || value > maximum))
+        {
+            Fail($"font.register metric '{name}' must be an integer between {minimum} and {maximum}.");
+        }
+    }
+
+    private static void ValidateCodeReplaceOperation(Operation operation)
+    {
+        if (operation.Target.Type != "code" || !IsSha256(operation.Precondition?.Sha256) || !IsSha256(operation.Value))
+        {
+            Fail("code.replace requires a code target, sha256 precondition, and bytecode sha256 value.");
+        }
+
+        Dictionary<string, object> selector = operation.Selector ?? throw new InvalidDataException("code.replace requires a bytecode selector.");
+        if (selector.Keys.Any(key => key is not ("bytecodeSha256" or "instructionCount")) ||
+            !selector.TryGetValue("bytecodeSha256", out object? rawHash) ||
+            rawHash is not JsonElement { ValueKind: JsonValueKind.String } hash || hash.GetString() != operation.Value ||
+            !TryGetInt(selector, "instructionCount", out int instructionCount) || instructionCount < 0)
+        {
+            Fail("Malformed code.replace selector.");
         }
     }
 
@@ -192,7 +225,9 @@ internal static partial class PackageContract
         raw is JsonElement { ValueKind: JsonValueKind.True or JsonValueKind.False };
 
     private static bool RequiresAsset(Operation operation) => operation.Kind is OperationKind.GlobalJsonLoad or OperationKind.ResourceRedirect or
-        OperationKind.ResourceReplace or OperationKind.ResourceAdd or OperationKind.FontRegister;
+        OperationKind.ResourceReplace or OperationKind.ResourceAdd or OperationKind.FontRegister or
+        OperationKind.SpriteReplace or OperationKind.SpriteFrameReplace or OperationKind.TextureReplace or
+        OperationKind.AudioReplace;
 
     private static void ValidateReadWriteSet(List<string> values, string name)
     {

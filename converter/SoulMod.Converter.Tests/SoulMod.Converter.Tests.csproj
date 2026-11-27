@@ -25,6 +25,13 @@
     <ProjectReference Include="..\SoulMod.Package\SoulMod.Package.csproj" />
     <ProjectReference Include="..\SoulMod.GameMakerDiff\SoulMod.GameMakerDiff.csproj" />
     <ProjectReference Include="..\SoulMod.Importer.XDelta\SoulMod.Importer.XDelta.csproj" />
+    <ProjectReference Include="..\SoulMod.Importer.Csx\SoulMod.Importer.Csx.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\tests\fixtures\golden\texture-report\**\*" Link="fixtures\texture-report\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\tests\fixtures\golden\audio\**\*" Link="fixtures\audio\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\tests\fixtures\golden\sprite\**\*" Link="fixtures\sprite\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -1,7 +1,10 @@
 using System;
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SoulMod.Package;
 using SoulMod.Importer.XDelta;
+using SoulMod.Importer.Csx;
 
 namespace SoulMod.Converter.Cli;
 
@@ -33,6 +36,14 @@ class Program
                     InspectExecutableSymbols(args[1]);
                     return 0;
 
+                case "check-compat":
+                    if (args.Length != 3)
+                    {
+                        Console.WriteLine("Usage: soulmod check-compat <package.soulmod> <gameDir>");
+                        return 1;
+                    }
+                    return CheckCompatibility(args[1], args[2]);
+
                 case "convert-xdelta":
                     if (args.Length < 4)
                     {
@@ -40,6 +51,9 @@ class Program
                         return 1;
                     }
                     return RunConvertXDelta(args);
+
+                case "convert-csx":
+                    return RunConvertCsx(args);
 
                 case "pack":
                     if (args.Length < 3)
@@ -165,6 +179,40 @@ class Program
         }
     }
 
+    static int RunConvertCsx(string[] args)
+    {
+        string? hostPath = null;
+        string? scriptPath = null;
+        string? basePath = null;
+        string? outputPath = null;
+        string? auditPath = null;
+        bool trusted = false;
+        for (int i = 1; i < args.Length; i++)
+        {
+            if (args[i] == "--trusted") { trusted = true; continue; }
+            if (i + 1 >= args.Length) continue;
+            string value = args[++i];
+            if (args[i - 1] == "--host") hostPath = value;
+            else if (args[i - 1] == "--script") scriptPath = value;
+            else if (args[i - 1] == "--base") basePath = value;
+            else if (args[i - 1] == "--output") outputPath = value;
+            else if (args[i - 1] == "--audit") auditPath = value;
+        }
+        if (!trusted || hostPath is null || scriptPath is null || basePath is null || outputPath is null || auditPath is null)
+        {
+            Console.WriteLine("Usage: soulmod convert-csx --trusted --host <trusted-csx-host> --script <allowlisted.csx> --base <data.win> --output <out.soulmod> --audit <audit.jsonl>");
+            return 1;
+        }
+        CsxImporter.Import(new CsxImporterOptions
+        {
+            ScriptHostExecutablePath = hostPath, ScriptPath = scriptPath, BaseDataWinPath = basePath,
+            OutputSoulModPath = outputPath, AuditLogPath = auditPath, TrustedExecutionAcknowledged = true,
+            AllowedHostExecutablePaths = [hostPath], AllowedScriptPaths = [scriptPath], AllowedBaseDataWinPaths = [basePath], Timeout = TimeSpan.FromMinutes(2)
+        });
+        Console.WriteLine($"[Success] Converted trusted CSX into '{outputPath}'.");
+        return 0;
+    }
+
     static void InspectPackage(string packagePath)
     {
         if (!File.Exists(packagePath))
@@ -202,15 +250,45 @@ class Program
         Console.WriteLine($"[PASS] Package '{package.Manifest.Id}' and {package.Operations.Count} operations are contract-valid.");
     }
 
+    static int CheckCompatibility(string packagePath, string gameDirectory)
+    {
+        if (!File.Exists(packagePath))
+        {
+            Console.Error.WriteLine("[Error] Package file not found.");
+            return 1;
+        }
+
+        try
+        {
+            Manifest manifest = PackageBuilder.ReadManifestFromZip(packagePath);
+            CompatibilityCheckResult result = CompatibilityResolver.Check(manifest, gameDirectory);
+            Console.WriteLine(JsonSerializer.Serialize(result, new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                Converters = { new JsonStringEnumConverter() }
+            }));
+            return result.Status is CompatibilityStatus.Exact or CompatibilityStatus.Compatible ? 0 : 1;
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine($"[Error] {exception.Message}");
+            return 1;
+        }
+    }
+
     static void PrintHelp()
     {
         Console.WriteLine(@"
 Usage: soulmod <command> [options]
 
 Available Commands:
-  inspect-exe <DELTARUNE.exe>           Inspect GameMaker function symbols inside runner executable
+   inspect-exe <DELTARUNE.exe>           Inspect GameMaker function symbols inside runner executable
+   check-compat <package.soulmod> <gameDir>
+                                         Check package target fingerprints against a game directory
   convert-xdelta --xdelta-exe <xdelta3> --base <data.win> --patch <patch.xdelta> --output <out.soulmod>
                                         Convert an xdelta patch file to a .soulmod package
+  convert-csx --trusted --host <host> --script <script.csx> --base <data.win> --output <out.soulmod> --audit <audit.jsonl>
+                                        Convert an explicitly trusted allowlisted CSX in an isolated workspace
   pack <source-dir> <output.soulmod>    Pack a mod directory into a .soulmod container
   unpack <package.soulmod> <target-dir> Extract a .soulmod package to a directory
   inspect <package.soulmod>             Display metadata and operations of a .soulmod package

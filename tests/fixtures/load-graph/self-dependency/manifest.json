@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.self-dependency",
+  "name": "Self Dependency",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "dependencies": ["fixture.self-dependency"],
+  "operationsFile": "operations.json"
+}

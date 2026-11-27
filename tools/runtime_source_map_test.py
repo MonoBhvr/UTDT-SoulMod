@@ -31,10 +31,15 @@ PROMOTED = """\
     src/JsonValidator.cpp
     src/GlobalJsonEpoch.cpp
     src/OperationsResolver.cpp
+    src/MultiModProfile.cpp
     src/DependencyGraph.cpp
     src/YYToolkitAdapter.cpp
     src/GameHookEngine.cpp
+    src/LocalizationHook.cpp
+    src/RestartCoordinator.cpp
     src/HookManager.cpp
+    src/RuntimeHookExecutor.cpp
+    src/CodeReplaceExecutor.cpp
     src/Logger.cpp
     src/StringManager.cpp
     src/FontManager.cpp
@@ -54,6 +59,9 @@ SOURCE_GRAPH_CHECKS = {
     "adapter_uses_typed_aurie_yytk_binding",
     "cmake_build_identity_manifest",
     "product_links_core_system_libraries",
+    "product_links_real_rvalue_implementation",
+    "test_double_excluded_from_product_cmake",
+    "localization_hook_named_routine_executor",
     "global_json_epoch_has_atomic_rollback",
 }
 
@@ -91,10 +99,10 @@ def test_real_source_graph_checks_pass() -> None:
     )
 
 
-def test_real_stale_build_is_detected() -> None:
+def test_real_build_tree_is_clean() -> None:
     result = validator.validate(validator.RUNTIME_CMAKE, validator.RUNTIME_BUILD)
-    assert "stale_build_tree_clean" in _failed_names(result), (
-        "the known stale runtime/build tree compiling POC sources must be detected"
+    assert "stale_build_tree_clean" not in _failed_names(result), (
+        "the real generated build tree must be absent or free of excluded POC sources"
     )
 
 
@@ -176,6 +184,29 @@ def test_absolute_workstation_include_fails() -> None:
     assert "no_absolute_workstation_include_paths" in _failed_names(result)
 
 
+def test_product_without_rvalue_implementation_fails() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "CMakeLists.txt"
+        _write_cmake(path, PROMOTED)
+        result = validator.validate(path, Path(tmp) / "no-build")
+    assert "product_links_real_rvalue_implementation" in _failed_names(result), (
+        "a product graph that never compiles the real YYTK RValue "
+        "implementation must be caught"
+    )
+
+
+def test_product_compiling_test_double_fails() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "CMakeLists.txt"
+        _write_cmake(path, PROMOTED,
+                     extra="add_library(SoulMod.Runtime.YYRValue OBJECT "
+                           "tests/YYToolkitRValueTestDouble.cpp)")
+        result = validator.validate(path, Path(tmp) / "no-build")
+    assert "test_double_excluded_from_product_cmake" in _failed_names(result), (
+        "the RValue test double must never enter the product CMake graph"
+    )
+
+
 def test_stale_build_dir_detected() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         build = Path(tmp) / "build"
@@ -196,7 +227,7 @@ def test_stale_build_dir_detected() -> None:
 def main() -> int:
     tests = [
         test_real_source_graph_checks_pass,
-        test_real_stale_build_is_detected,
+        test_real_build_tree_is_clean,
         test_clean_build_dir_passes,
         test_stale_two_source_poc_fails,
         test_omitted_executor_fails,
@@ -205,6 +236,8 @@ def main() -> int:
         test_core_target_sources_poc_injection_fails,
         test_set_reassignment_last_wins,
         test_absolute_workstation_include_fails,
+        test_product_without_rvalue_implementation_fails,
+        test_product_compiling_test_double_fails,
         test_stale_build_dir_detected,
     ]
     failures = 0

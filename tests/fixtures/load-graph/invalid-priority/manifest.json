@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.invalid-priority",
+  "name": "Invalid Priority",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "priority": "high",
+  "operationsFile": "operations.json"
+}

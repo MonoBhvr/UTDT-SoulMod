@@ -26,6 +26,10 @@ enum class YYToolkitBindingStatus {
 
 class YYToolkitAdapter {
 public:
+    struct FileRedirectState {
+        std::unordered_map<std::string, std::filesystem::path> redirects;
+    };
+
     static YYToolkitAdapter& Instance();
 
     bool Initialize();
@@ -41,6 +45,9 @@ public:
     void RegisterFileRedirect(std::string requestedPath, std::filesystem::path assetPath);
     void ClearFileRedirects();
     std::filesystem::path FindFileRedirect(const std::wstring& requestedPath) const;
+    size_t GetFileRedirectCount() const;
+    FileRedirectState CaptureFileRedirectState() const;
+    void RestoreFileRedirectState(FileRedirectState state);
 
 private:
     YYToolkitAdapter() = default;

@@ -85,6 +85,25 @@ public sealed class ExecutionCopyHardeningTests
     }
 
     [Fact]
+    public void PrepareCopy_persisted_proof_failure_leaves_owned_root_recoverable_by_cleanup()
+    {
+        using FakeInstall install = FakeInstall.Create(TestSupport.ExeName, TestSupport.DataWinName);
+        using TempDir managedRoot = new();
+        ExecutionCopyManager manager = new(new ExecutionCopyManagerOptions(), (staging, target) =>
+        {
+            Directory.Move(staging, target);
+            File.WriteAllText(Path.Combine(target, "post-promotion-tamper.txt"), "unexpected");
+        });
+
+        var failed = Assert.IsType<PrepareOutcome.Failed>(manager.PrepareCopy(install.AsInstall(), managedRoot.Path));
+
+        Assert.Equal(ExecutionCopyFailureReason.CopyFailed, failed.Failure.Reason);
+        Assert.True(File.Exists(Path.Combine(managedRoot.Path, ".soulmod-copy-manifest.json")));
+        var cleaned = Assert.IsType<CleanupOutcome.Cleaned>(manager.CleanPartial(managedRoot.Path));
+        Assert.True(cleaned.Receipt.RemovedManagedRoot);
+    }
+
+    [Fact]
     public void PrepareCopy_rejects_directory_symlink_in_install()
     {
         if (!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())

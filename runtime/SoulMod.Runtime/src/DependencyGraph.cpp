@@ -1,8 +1,8 @@
 #include "SoulMod/DependencyGraph.hpp"
 #include "SoulMod/Logger.hpp"
+#include <algorithm>
 #include <map>
 #include <set>
-#include <sstream>
 
 namespace SoulMod {
 
@@ -16,7 +16,7 @@ DependencyResolution DependencyGraph::BuildPlan(const std::vector<LoadedModPacka
         if (!modMap.emplace(pkg.manifest.id, pkg).second) {
             result.outcome = DependencyResolutionOutcome::DuplicatePackageId;
             result.success = false;
-            result.issues.push_back({ result.outcome, pkg.manifest.id, pkg.manifest.id, "duplicate enabled package id" });
+            result.issues.push_back({ result.outcome, pkg.manifest.id, pkg.manifest.id, "id", "duplicate enabled package id" });
             return result;
         }
         inDegree[pkg.manifest.id] = 0;
@@ -26,20 +26,44 @@ DependencyResolution DependencyGraph::BuildPlan(const std::vector<LoadedModPacka
     for (const auto& pkg : packages) {
         std::string currentId = pkg.manifest.id;
         for (const auto& dep : pkg.manifest.dependencies) {
+            if (dep == currentId) {
+                result.outcome = DependencyResolutionOutcome::SelfEdge;
+                result.success = false;
+                result.issues.push_back({ result.outcome, currentId, dep, "dependencies", "package cannot depend on itself" });
+                return result;
+            }
             if (modMap.find(dep) == modMap.end()) {
                 result.outcome = DependencyResolutionOutcome::MissingDependency;
                 result.success = false;
-                result.issues.push_back({ result.outcome, currentId, dep, "Missing required dependency" });
+                result.issues.push_back({ result.outcome, currentId, dep, "dependencies", "Missing required dependency" });
                 return result;
             }
             adjList[dep].insert(currentId);
         }
         for (const auto& afterMod : pkg.manifest.loadAfter) {
+            if (afterMod == currentId) {
+                result.outcome = DependencyResolutionOutcome::SelfEdge;
+                result.success = false;
+                result.issues.push_back({ result.outcome, currentId, afterMod, "loadAfter", "package cannot order itself" });
+                return result;
+            }
+            if (std::find(pkg.manifest.loadBefore.begin(), pkg.manifest.loadBefore.end(), afterMod) != pkg.manifest.loadBefore.end()) {
+                result.outcome = DependencyResolutionOutcome::ContradictoryOrder;
+                result.success = false;
+                result.issues.push_back({ result.outcome, currentId, afterMod, "loadBefore/loadAfter", "package declares contradictory order" });
+                return result;
+            }
             if (modMap.find(afterMod) != modMap.end()) {
                 adjList[afterMod].insert(currentId);
             }
         }
         for (const auto& beforeMod : pkg.manifest.loadBefore) {
+            if (beforeMod == currentId) {
+                result.outcome = DependencyResolutionOutcome::SelfEdge;
+                result.success = false;
+                result.issues.push_back({ result.outcome, currentId, beforeMod, "loadBefore", "package cannot order itself" });
+                return result;
+            }
             if (modMap.find(beforeMod) != modMap.end()) {
                 adjList[currentId].insert(beforeMod);
             }
@@ -71,7 +95,9 @@ DependencyResolution DependencyGraph::BuildPlan(const std::vector<LoadedModPacka
     if (result.packages.size() != packages.size()) {
         result.outcome = DependencyResolutionOutcome::Cycle;
         result.success = false;
-        result.issues.push_back({ result.outcome, {}, {}, "Circular dependency or load-order edge" });
+        const auto unresolved = std::find_if(inDegree.begin(), inDegree.end(), [](const auto& entry) { return entry.second > 0; });
+        const std::string packageId = unresolved == inDegree.end() ? std::string{} : unresolved->first;
+        result.issues.push_back({ result.outcome, packageId, {}, "loadOrder", "Circular dependency or load-order edge" });
         result.packages.clear();
         return result;
     }

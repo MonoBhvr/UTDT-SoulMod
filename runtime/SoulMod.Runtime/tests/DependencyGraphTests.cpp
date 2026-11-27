@@ -25,10 +25,13 @@ namespace
         }
     }
 
-    SoulMod::LoadedModPackage MakePackage(const std::string& id)
+    SoulMod::LoadedModPackage MakePackage(const std::string& id, const std::string& version = "1.0.0")
     {
         SoulMod::LoadedModPackage pkg;
         pkg.manifest.id = id;
+        pkg.manifest.name = id;
+        pkg.manifest.version = version;
+        pkg.manifest.targetFile = "data.win";
         return pkg;
     }
 
@@ -37,7 +40,8 @@ namespace
         const std::vector<std::string>& dependencies)
     {
         SoulMod::LoadedModPackage pkg = MakePackage(id);
-        pkg.manifest.dependencies = dependencies;
+        for (const std::string& dependency : dependencies)
+            pkg.manifest.dependencies.push_back({ dependency, {} });
         return pkg;
     }
 
