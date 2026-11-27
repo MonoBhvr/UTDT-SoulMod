@@ -11,6 +11,7 @@
 
 # ---- Generated build trees ----
 runtime/build/
+runtime/build-task*
 artifacts/
 **/bin/
 **/obj/
@@ -78,3 +79,19 @@ butterscotch/
 # ---- Game binaries: never track new ones ----
 *.win
 tests/fixtures/mods-legacy/test/font.ttf
+
+# ---- Fonts & audio: game-derived assets never enter the repo ----
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.fnt
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+
+# ---- Local SOULMOD packs (mod-derived content, local use only) ----
+/packs/

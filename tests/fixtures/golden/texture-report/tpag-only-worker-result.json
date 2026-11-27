@@ -1,0 +1,35 @@
+{
+  "protocolVersion": 5,
+  "parserVersion": "undertalemodlib-0.8.4.1",
+  "baseSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "patchedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": [],
+  "baseCodes": [],
+  "patchedCodes": [],
+  "reports": [],
+  "textureChanges": [
+    {
+      "textureName": "TXTR_4",
+      "textureIndex": 4,
+      "baseTextureIndex": 4,
+      "changeKind": "replace",
+      "baseTextureSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "patchedTextureSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "reason": "TPAGChanged",
+      "owners": [
+        {
+          "type": "font",
+          "name": "fnt_main",
+          "texturePageItemIndex": 7,
+          "texturePageItemSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "asset": {
+        "relativePath": "assets/textures/TXTR_4.png",
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    }
+  ],
+  "sprites": [],
+  "audio": []
+}

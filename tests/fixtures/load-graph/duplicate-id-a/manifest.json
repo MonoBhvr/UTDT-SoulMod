@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.duplicate",
+  "name": "Duplicate A",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "operationsFile": "operations.json"
+}

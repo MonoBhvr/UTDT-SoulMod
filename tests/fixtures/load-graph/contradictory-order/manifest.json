@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.contradictory-order",
+  "name": "Contradictory Order",
+  "version": "1.0.0",
+  "targetFile": "data.win",
+  "loadBefore": ["fixture.peer"],
+  "loadAfter": ["fixture.peer"],
+  "operationsFile": "operations.json"
+}

@@ -1,0 +1,15 @@
+﻿{
+    "executable":  {
+                       "path":  "C:\\steamapps\\common\\DELTARUNE\\DELTARUNE.exe",
+                       "sha256":  "B882CC1879AD8F24C63FA6E4F47A8FEF9A01065EE61AD6220BEED9932B04E7ED"
+                   },
+    "dataWin":  {
+                    "path":  "C:\\steamapps\\common\\DELTARUNE\\data.win",
+                    "sha256":  "82A7041A530407C5F17E439A97BDF53E4A24E30775A7ECBC2879369B9D2441D6"
+                },
+    "sourceLanguageConfiguration":  {
+                                        "path":  "C:\\steamapps\\common\\DELTARUNE\\config.ini",
+                                        "exists":  false,
+                                        "sha256":  null
+                                    }
+}

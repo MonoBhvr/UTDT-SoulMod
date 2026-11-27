@@ -1,0 +1,44 @@
+<Configuration>
+  <!-- SoulMod isolated test sandbox. Double-click to boot; setup runs automatically. -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>D:\SoulMod-Client</HostFolder>
+      <SandboxFolder>C:\SoulMod-Client</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>D:\UTDT-SoulMod</HostFolder>
+      <SandboxFolder>C:\Upstream</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Program Files (x86)\Steam\steamapps</HostFolder>
+      <SandboxFolder>C:\SteamRoot</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>D:\UTDT-SoulMod</HostFolder>
+      <SandboxFolder>C:\Repo</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\dlgus\.nuget\packages</HostFolder>
+      <SandboxFolder>C:\NugetCache</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\dlgus\AppData\Local\DELTARUNE</HostFolder>
+      <SandboxFolder>C:\HostSave</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>D:\SoulMod-Client\sandbox-results</HostFolder>
+      <SandboxFolder>C:\Results</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\SoulMod-Client\sandbox\Sandbox-Setup.ps1</Command>
+  </LogonCommand>
+  <MemoryInMB>8192</MemoryInMB>
+</Configuration>

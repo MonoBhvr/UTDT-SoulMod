@@ -1,6 +1,5 @@
 # Default: auto-detect text and normalize line endings in the index
 * text=auto
-
 # Binary assets -- never normalize, never diff as text.
 # Protects tracked mod/fixture binaries (png/ttf/xdelta/win/bin) and prevents
 # accidental corruption of generated/ignored binaries if they are ever staged.
@@ -23,7 +22,6 @@
 *.so     binary
 *.dylib  binary
 *.soulmod binary
-
 # Text sources and docs (text without forced eol: native in working tree,
 # LF in index; preserves Visual Studio .sln/.csproj expectations on Windows)
 *.cs     text
@@ -44,3 +42,5 @@
 *.json   text
 *.md     text
 CMakeLists.txt text
+sandbox/prereqs/dotnet-sdk-8.exe filter=lfs diff=lfs merge=lfs -text
+sandbox/prereqs/dotnet-sdk-8.zip filter=lfs diff=lfs merge=lfs -text

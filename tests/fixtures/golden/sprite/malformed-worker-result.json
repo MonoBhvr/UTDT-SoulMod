@@ -1,0 +1,22 @@
+{
+  "protocolVersion": 5,
+  "parserVersion": "undertalemodlib-0.8.4.1",
+  "baseSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "patchedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": [],
+  "baseCodes": [],
+  "patchedCodes": [],
+  "reports": [],
+  "textureChanges": [],
+  "sprites": [
+    {
+      "type": "sprite",
+      "name": "spr_broken",
+      "changeKind": "replace",
+      "baseGraphSha256": "abababababababababababababababababababababababababababababababab",
+      "patchedGraphSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "frames": []
+    }
+  ],
+  "audio": []
+}

@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "fixture.missing-version",
+  "name": "Missing Version",
+  "targetFile": "data.win",
+  "operationsFile": "operations.json"
+}

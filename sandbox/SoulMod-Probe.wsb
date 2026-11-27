@@ -1,0 +1,19 @@
+<Configuration>
+  <!-- Lean probe sandbox: staged game + probe only. No repo/steam mounts. -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>D:\SoulMod-Client\sandbox-stage</HostFolder>
+      <SandboxFolder>C:\Stage</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>D:\SoulMod-Client\sandbox-results</HostFolder>
+      <SandboxFolder>C:\Results</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\Stage\Probe-Inside.ps1</Command>
+  </LogonCommand>
+  <MemoryInMB>8192</MemoryInMB>
+</Configuration>

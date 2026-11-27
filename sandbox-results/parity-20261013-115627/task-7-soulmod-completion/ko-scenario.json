@@ -1,0 +1,139 @@
+{
+    "schemaVersion":  1,
+    "scenario":  "KO",
+    "observationStatus":  "BLOCKED",
+    "checkpointName":  "initial-dialog-after-confirm",
+    "checkpointReached":  false,
+    "cleanExit":  true,
+    "loadedModulePath":  null,
+    "observedText":  "",
+    "blockedReasons":  [
+                           "MODULE_PROBE_TIMEOUT",
+                           "RUNTIME_LOG_STALE_OR_UNBOUND",
+                           "TRANSLATION_HIT_NOT_OBSERVED",
+                           "KO_GUARDED_RESTART_NOT_OBSERVED",
+                           "OCR_LANGUAGE_UNAVAILABLE",
+                           "CHECKPOINT_NOT_IDENTIFIED"
+                       ],
+    "actions":  [
+                    {
+                        "key":  "ENTER",
+                        "purpose":  "confirm the active initial/menu selection",
+                        "source":  "documented DELTARUNE confirm input"
+                    },
+                    {
+                        "key":  "Z",
+                        "purpose":  "advance the first dialogue/page wait when present",
+                        "source":  "process/07_phase1_and_phase2_implementation_spec.md"
+                    }
+                ],
+    "languageState":  {
+                          "path":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\config.ini",
+                          "requestedLanguage":  "ja",
+                          "observedLanguage":  "ja",
+                          "sha256":  "AA457D37A09706E8324DBAB044052116849349CBE9FE31E8D889E96FC847E751"
+                      },
+    "translationHit":  0,
+    "translationHitDetail":  {
+                                 "redirectHits":  0,
+                                 "epochAppliedEvents":  0,
+                                 "runPidBound":  true,
+                                 "logFresh":  false,
+                                 "reason":  "LOG_TIMESTAMP_STALE",
+                                 "logPath":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\SoulMod.Runtime.log",
+                                 "lastWriteTimeUtc":  "2026-10-13T02:56:04.2955505Z"
+                             },
+    "checkpointEvidence":  {
+                               "checkpointName":  "initial-dialog-after-confirm",
+                               "identified":  false,
+                               "windowClass":  "YYGameMakerYY",
+                               "windowTitle":  "DELTARUNE",
+                               "captureBytes":  147496,
+                               "ocrStatus":  "OCR_LANGUAGE_UNAVAILABLE",
+                               "ocrChars":  0,
+                               "ocrHangulObserved":  false,
+                               "actions":  [
+                                               "ENTER",
+                                               "Z"
+                                           ]
+                           },
+    "probeResults":  {
+                         "process":  {
+                                         "pid":  7308,
+                                         "executablePath":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\DELTARUNE.exe",
+                                         "sessionId":  1,
+                                         "mainWindowHandle":  197426,
+                                         "mainWindowTitle":  "DELTARUNE"
+                                     },
+                         "window":  {
+                                        "className":  "YYGameMakerYY",
+                                        "rootName":  "DELTARUNE",
+                                        "descendantCount":  0,
+                                        "accessibleText":  [
+
+                                                           ]
+                                    },
+                         "capture":  {
+                                         "left":  501,
+                                         "top":  210,
+                                         "width":  1302,
+                                         "height":  1016,
+                                         "byteLength":  147496
+                                     },
+                         "module":  {
+                                        "status":  "MODULE_PROBE_TIMEOUT",
+                                        "elapsedMs":  7050,
+                                        "error":  "ModuleProbe exceeded 5 seconds."
+                                    },
+                         "runtimeLog":  {
+                                            "path":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\SoulMod.Runtime.log",
+                                            "exists":  true,
+                                            "status":  "OBSERVED",
+                                            "elapsedMs":  91,
+                                            "error":  null,
+                                            "byteLength":  9303,
+                                            "moduleInitialized":  true,
+                                            "drawTextHooksInstalled":  true,
+                                            "restartCount":  0,
+                                            "phase1Errors":  2,
+                                            "translationHit":  0,
+                                            "redirectHits":  0,
+                                            "epochAppliedEvents":  0,
+                                            "runPidBound":  true,
+                                            "logFresh":  false,
+                                            "logFreshnessReason":  "LOG_TIMESTAMP_STALE",
+                                            "lastWriteTimeUtc":  "2026-10-13T02:56:04.2955505Z"
+                                        },
+                         "aurieLog":  {
+                                          "path":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\aurie.log",
+                                          "exists":  true,
+                                          "status":  "OBSERVED",
+                                          "elapsedMs":  8,
+                                          "error":  null,
+                                          "byteLength":  2756,
+                                          "text":  "[11:53:53] [trace] Aurie Core v2.0.2 loaded at 00007FFA96AA0000\r\n[11:53:53] [trace] [ArProcessAttach] Current folder is C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\r\n[11:53:53] [trace] [ArProcessAttach] Loading mods with ModuleEntrypoint...\r\n[11:53:53] [trace] [ArProcessAttach] Loading mods with ModulePreinitialize...\r\n[11:53:53] [trace] MdpLookupModuleByPath(C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\YYToolkit.dll) returns 0000000000000000 (AURIE_OBJECT_NOT_FOUND)\r\n[11:53:53] [trace] [MdMapImageEx] MdpMapImage(YYToolkit.dll) returns AURIE_SUCCESS (GLE 0x12)\r\n[11:53:53] [trace] MdpProcessImageExports \u0027C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\YYToolkit.dll\u0027\r\n[11:53:53] [trace] - __AurieFrameworkInit offset: 14520\r\n[11:53:53] [trace] - ModuleInitialize offset: 14A70\r\n[11:53:53] [trace] - ModuleOperationCallback offset: 148A0\r\n[11:53:53] [trace] - ModuleEntrypoint offset: 0\r\n[11:53:53] [trace] - ModulePreinitialize offset: 14990\r\n[11:53:53] [trace] - ModuleUnload offset: 14AB0\r\n[11:53:53] [warning] Module \u0027YYToolkit.dll\u0027 compiler configuration could not be verified. Assuming \u0027Release\u0027.\r\n[11:53:56] [trace] [ElWaitForCurrentProcessWindow] Waiting for process window...\r\n[11:54:02] [trace] [ElWaitForCurrentProcessWindow] Got process window!\r\n[11:54:02] [trace] [ArProcessAttach] Loading all remaining mods...\r\n[11:54:02] [trace] MdpLookupModuleByPath(C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\SoulMod.Runtime.dll) returns 0000000000000000 (AURIE_OBJECT_NOT_FOUND)\r\n[11:54:02] [trace] [MdMapImageEx] MdpMapImage(SoulMod.Runtime.dll) returns AURIE_SUCCESS (GLE 0x12)\r\n[11:54:02] [trace] MdpProcessImageExports \u0027C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\SoulMod.Runtime.dll\u0027\r\n[11:54:02] [trace] - __AurieFrameworkInit offset: 5E70\r\n[11:54:02] [trace] - ModuleInitialize offset: 4C80\r\n[11:54:02] [trace] - ModuleOperationCallback offset: 0\r\n[11:54:02] [trace] - ModuleEntrypoint offset: 0\r\n[11:54:02] [trace] - ModulePreinitialize offset: 0\r\n[11:54:02] [trace] - ModuleUnload offset: 5DD0\r\n[11:54:02] [trace] MdpLookupModuleByPath(C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy\\mods\\aurie\\YYToolkit.dll) returns 00000000005DFB10 (AURIE_SUCCESS)\r\n[11:54:02] [trace] [MdMapImageEx] MdpMapImage(YYToolkit.dll) returns AURIE_OBJECT_ALREADY_EXISTS (GLE 0x0)\r\n[11:54:04] [trace] [ArProcessAttach] Init done.\r\n"
+                                      },
+                         "ocr":  {
+                                     "available":  false,
+                                     "languages":  [
+
+                                                   ],
+                                     "requestedLanguage":  "ko-KR",
+                                     "text":  "",
+                                     "error":  "The requested OCR language is not installed: ko-KR",
+                                     "status":  "OCR_LANGUAGE_UNAVAILABLE",
+                                     "elapsedMs":  10001
+                                 },
+                         "close":  {
+                                       "status":  "CLEAN_EXIT",
+                                       "cleanExit":  true,
+                                       "closeRequest":  {
+                                                            "status":  "CLOSE_REQUESTED",
+                                                            "requested":  true,
+                                                            "elapsedMs":  4719
+                                                        }
+                                   }
+                     },
+    "startedUtc":  "2026-10-13T02:54:05.9041495Z",
+    "finishedUtc":  "2026-10-13T02:56:21.7617357Z"
+}

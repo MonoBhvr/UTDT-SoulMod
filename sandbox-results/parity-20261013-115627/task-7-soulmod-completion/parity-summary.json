@@ -1,0 +1,52 @@
+﻿{
+    "startedUtc":  "2026-10-13T02:53:07.0460063Z",
+    "status":  "BLOCKED",
+    "oracleRetirement":  "RETAINED",
+    "gates":  [
+                  "prerequisites:PASS",
+                  "promoted-build-identity:PASS",
+                  "production-execution-copy:PASS",
+                  "promoted-dll-deployment:PASS"
+              ],
+    "cleanup":  [
+                    {
+                        "stage":  "execution-copy",
+                        "status":  "PASS",
+                        "receipt":  {
+                                        "path":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9\\execution-copy",
+                                        "removed":  true,
+                                        "reason":  "owned-root-removed"
+                                    }
+                    },
+                    {
+                        "stage":  "harness-root",
+                        "status":  "PASS",
+                        "receipt":  {
+                                        "path":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\soulmod-parity-576a0033758f4e62a44d269b391b48c9",
+                                        "removed":  true,
+                                        "reason":  "owned-root-removed"
+                                    }
+                    }
+                ],
+    "source":  {
+                   "root":  "C:\\steamapps\\common\\DELTARUNE",
+                   "policy":  "Steam app 1671210 manifest required; scratch/test_game forbidden"
+               },
+    "deadline":  {
+                     "clock":  "Stopwatch",
+                     "overallTimeoutSeconds":  2700,
+                     "workTimeoutSeconds":  2580,
+                     "cleanupReserveSeconds":  120,
+                     "workDeadlineTicks":  30577855455,
+                     "totalDeadlineTicks":  31777855455,
+                     "scenarioTimeoutSeconds":  180
+                 },
+    "copyProbe":  {
+                      "progress":  "C:\\Work\\client\\.omo\\evidence\\task-7-soulmod-completion\\execution-copy.progress.jsonl",
+                      "stdout":  "C:\\Work\\client\\.omo\\evidence\\task-7-soulmod-completion\\execution-copy.stdout.log",
+                      "stderr":  "C:\\Work\\client\\.omo\\evidence\\task-7-soulmod-completion\\execution-copy.stderr.log",
+                      "copyOnly":  false
+                  },
+    "blocker":  "ERROR[SCENARIO_FAILED] KO runner exited with code 1.",
+    "finishedUtc":  "2026-10-13T02:56:26.7983006Z"
+}
